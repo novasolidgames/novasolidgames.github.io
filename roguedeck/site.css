@@ -42,6 +42,8 @@ h1 { margin: 0; width: min(100%, 48rem); }
 .grid h3 { margin: 0 0 .35rem; color: #a1e9ff; }
 .grid p { color: #cbdaeb; margin: 0; }
 .footer { flex-wrap: wrap; border-top: 1px solid #2b4058; padding-block: 1.35rem; color: #c0d0e2; }
+.policies { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; }
+.note { color: #cbdaeb; margin: 0; max-width: 48rem; }
 
 @media (max-width: 43rem) {
   .grid { grid-template-columns: 1fr; }
