@@ -7,7 +7,7 @@
     rogueDescription: {en: 'Build your deck, deploy towers, and stop enemy waves with effect cards.', ko: '덱을 짜고 타워를 세우세요. 효과 카드로 적의 공세를 막아내세요.'},
     rogueDetails: {en: 'Explore the game', ko: '게임 자세히 보기'},
     rogueStatus: {en: 'Coming soon', ko: '출시 예정'},
-    beatGenre: {en: 'IDLE TOWER DEFENSE', ko: '방치형 타워 디펜스'},
+    beatGenre: {en: 'INCREMENTAL', ko: '인크리멘탈'},
     beatTitle: {en: 'Pocket Beat TD', ko: '포켓 비트 : 타워 디펜스 인크리멘탈'},
     beatDescription: {en: 'Build towers, stop endless waves, and let every shot play to the beat.', ko: '타워를 세우고 끝없는 웨이브를 막으세요. 공격 하나하나가 박자에 맞춰 음악이 됩니다.'},
   });

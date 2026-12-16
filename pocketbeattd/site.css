@@ -34,6 +34,7 @@ h1 { margin: 0; width: min(100%, 48rem); }
 .logo { display: block; width: 100%; height: auto; }
 .genre { color: #ff8fd0; font-weight: 700; margin: 1.2rem 0 .4rem; }
 .intro { font-size: clamp(1.15rem, 3vw, 1.65rem); max-width: 34rem; margin: 0; text-wrap: balance; }
+html[lang="ko"] body { word-break: keep-all; overflow-wrap: break-word; }
 .status { margin: 1.5rem 0 0; padding: .3rem .8rem; border: 1px solid #7a4bb0; border-radius: 2rem; background: #1a0f30; }
 .features { padding-block: clamp(2.5rem, 7vw, 5rem); }
 .features h2 { margin: 0 0 1rem; font-size: clamp(1.6rem, 4vw, 2.25rem); }
