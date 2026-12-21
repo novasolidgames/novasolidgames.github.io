@@ -20,17 +20,18 @@
       <ol>
         <li><p>Kept on our server (Google Firebase): when the game connects to the internet, Firebase anonymous authentication creates one anonymous user ID for you, and under that ID we keep the following. We do not ask for or automatically receive your real name, contact details, payment method or location.</p>
           <p>· Play Games link (if you are signed in to Google Play Games): Play Games player ID, display name, profile picture address and sign-in time. Firebase Authentication verifies and stores them using a one-time authorization code the game receives from Google. If that account already has a wallet, the wallet and purchase records under this device's anonymous user ID are merged into it, and a record of the merge (the two user IDs and the time) is kept.</p>
-          <p>· Paid gem wallet: paid gem balance, purchase count per product, and free gems to be taken back after a refund.</p>
-          <p>· Purchase records: product ID, store order number, purchase token, paid and free gems granted, purchase state (granted, refunded), time.</p>
+          <p>· Paid gem wallet: paid gem balance and its breakdown by billing country, purchase count per product, free gems to be taken back after a refund, and paid gems taken back after a refund (for the in-game notice).</p>
+          <p>· Purchase records: product ID, store order number, purchase token, billing country (as reported by Google Play), whether it is a test purchase, paid and free gems granted, purchase state (granted, refunded), refund and take-back details, time.</p>
           <p>· Spending records: for each paid gem spend, the request number, amount, what it was spent on (e.g. the gem lab), time.</p>
-          <p>· Access logs: IP address, request time and error records when the server functions are called (Google Cloud logs).</p></li>
+          <p>· Access logs: IP address, request time and error records when the server functions are called (Google Cloud logs).</p>
+          <p>· Aggregate records: the total unused balance of paid gems bought in Japan on the record dates (March 31 and September 30). Only totals that identify no one are kept.</p></li>
         <li><p>Inquiries: if you email us, we receive your email address, your message and any order number you give us.</p></li>
         <li><p>Stored on your device: the stage in progress (wave, towers with their upgrades and evolutions, gold, base health, chosen blessings, elapsed time), prestige points and ascension points, prestige upgrades and ascension upgrades, free gems and a copy of the paid gem balance received from the server, cosmetics such as the gem lab, map themes, kill effects and beats, the daily merchant, stars and records per stage, goal and reward claim records, daily reward and ad reward counts and the remaining Gold ×2 time, the last save time (used to calculate offline rewards), settings (sound and music, language, keep screen on, frame rate, vibration), your consent record, and order confirmation records for paid products. This information is not sent to us (the server wallet above is the original for paid gems) and is erased from your device when you uninstall the app or clear its data in the device settings.</p></li>
         <li><p>Google Play Games (optional): if you are signed in to Google Play Games, the game sends the following to Google through Google Play Games services. Our server does not receive this achievement and cloud save information; Google stores and processes it with your Play Games profile.</p>
           <p>· Achievements: the achievements you have unlocked and your progress.</p>
           <p>· Cloud save: a copy of your game progress and settings from the device information above (purchase records are included in the copy, but another device keeps its own values when loading; your consent record is not included). It is used when you save or load from the settings, to recover your progress on another device or after reinstalling.</p>
         </li>
-        <li><p>In-app purchases (optional): payments for paid products are handled by the Google Play billing system; we do not receive your payment method. To grant, apply and restore purchases and to revoke refunded ones, the game checks the store's purchase records (product ID, order number, purchase state); gem products are granted after our server verifies the purchase with the Google Play Developer API, and our server fetches the list of refunded or cancelled purchases once a day to take them back. A hashed form of your anonymous user ID is sent to Google Play with each purchase so that another person's purchase cannot be used.</p></li>
+        <li><p>In-app purchases (optional): payments for paid products are handled by the Google Play billing system; we do not receive your payment method. To grant, apply and restore purchases and to revoke refunded ones, the game checks the store's purchase records (product ID, order number, purchase state); gem products are granted after our server verifies the purchase with the Google Play Developer API, and our server fetches the list of refunded or cancelled purchases once a day to take them back. A hashed form of your anonymous user ID is sent to Google Play with each purchase so that another person's purchase cannot be used. The game looks up your Google Play billing country on the device only to decide whether to show notices required in that country (the Japanese Specified Commercial Transactions Act notation); it is not stored or sent to us.</p></li>
         <li><p>Ads: the SDKs of our ad providers (Unity Technologies / ironSource LevelPlay and Unity Ads, Google AdMob) may process your advertising ID (Android advertising ID), device model, operating system, language, IP address and the approximate location inferred from it, ad impression and click records, and diagnostic information. Ads appear only when you choose to watch one for a reward.</p></li>
         <li><p>Age information: the Service does not ask your age. It checks the age information provided by Google Play (Play Age Signals) on your device only to decide whether to switch to child-directed ads, and does not store it or send it to us.</p></li>
       </ol>
@@ -40,12 +41,13 @@
         <li><p>To save your progress on your device so you can continue playing, to calculate offline rewards while you are away, and, if you are signed in to Google Play Games, to let you recover your progress on another device or after reinstalling through cloud save.</p></li>
         <li><p>To provide Google Play Games achievements.</p></li>
         <li><p>To grant, apply and restore paid products, to keep the paid gem balance and spend or take back paid gems, to let you get back the paid gems of the same Play Games account after reinstalling or on another device, to revoke refunded purchases, to handle refund and withdrawal requests, and to prevent fraudulent use of payments and paid gems.</p></li>
+        <li><p>To comply with the laws of each billing country (such as calculating and reporting the unused balance on the record dates under Japan's Payment Services Act).</p></li>
         <li><p>To show rewarded ads and grant ad rewards, and to apply child-directed ads to users the store reports as minors. Ad fraud prevention and measurement are performed by the ad providers.</p></li>
         <li><p>To answer your inquiries.</p></li>
       </ol>
 
       <h3>3. Retention</h3>
-      <p>Information on your device stays there until you uninstall the app or clear its data. The user ID, Play Games link, paid gem wallet and spending records on our server are kept until you ask us to delete them; purchase records are kept for 5 years as records of payment and supply under the Korean Act on Consumer Protection in Electronic Commerce. Access logs are deleted automatically after 30 days. Google Play Games achievements and cloud saves stay with Google until you delete this game's data in Play Games or delete your Play Games profile. Inquiry emails are deleted once handled, except records the law requires us to keep (such as records of consumer complaints or disputes for 3 years under Korean law). Information processed by the ad and payment providers is kept under their own policies.</p>
+      <p>Information on your device stays there until you uninstall the app or clear its data. The user ID, Play Games link, paid gem wallet and spending records on our server are kept until you ask us to delete them and are deleted 30 days after we receive the request (if you withdraw the request within that period, they are kept); purchase records are kept for 5 years as records of payment and supply under the Korean Act on Consumer Protection in Electronic Commerce. Access logs are deleted automatically after 30 days. Google Play Games achievements and cloud saves stay with Google until you delete this game's data in Play Games or delete your Play Games profile. Inquiry emails are deleted once handled, except records the law requires us to keep (such as records of consumer complaints or disputes for 3 years under Korean law). Information processed by the ad and payment providers is kept under their own policies.</p>
 
       <h3>4. Deletion</h3>
       <p>Server data is deleted so that it cannot be recovered when its retention period ends or when you ask us to delete it (purchase records the law requires us to keep are deleted after that period). Device data is erased when you uninstall the app or clear its data, and we cannot restore it because we keep no copy of your game progress (you can load your Google Play Games cloud save if you have one). Clearing app data does not delete the information on our server or your Google Play Games data; delete them as described in section 8.</p>
@@ -68,9 +70,10 @@
         </tbody>
       </table>
       <p>Provider policies: Google (policies.google.com/privacy; how Google uses information from partner sites: policies.google.com/technologies/partner-sites), Unity (unity.com/legal/game-player-and-app-user-privacy-policy).</p>
+      <p>If you live outside the Republic of Korea, your information is transferred to the Republic of Korea, where our server is, and to the countries in the table above. Their data protection systems: Republic of Korea: the Personal Information Protection Act and an independent supervisory authority (the Personal Information Protection Commission). United States: no general federal data protection law, but state laws and sector-specific laws. Israel: the Protection of Privacy Law and a supervisory authority. We have a data processing agreement with our processor (Google), and each provider protects information with security certifications (such as ISO/IEC 27001) and standard contractual clauses. If you live in Japan, you consent to these transfers by agreeing to this policy; if you do not, you can use the Service without an internet connection.</p>
 
       <h3>7. Children</h3>
-      <p>The Service is intended for users aged 14 and over, and we do not ask your age. Our server receives nothing that identifies you beyond the information listed in section 1, and we do not knowingly collect personal information from children under 14. If Google Play reports that you are a minor, the game asks the ad providers for child-directed treatment so that only non-personalized ads are served. In that case the game does not show the Google Play Games sign-in screen and uses achievements, cloud save and the paid gem wallet link only if a Play Games profile is already signed in on the device.</p>
+      <p>The Service is intended for users aged 14 and over, and we do not ask your age. Our server receives nothing that identifies you beyond the information listed in section 1, and we do not knowingly collect personal information from children under 14 (including children under 13 under the US Children's Online Privacy Protection Act (COPPA); if we learn of any, we delete it). If Google Play reports that you are a minor, the game asks the ad providers for child-directed treatment so that only non-personalized ads are served. In that case the game does not show the Google Play Games sign-in screen and uses achievements, cloud save and the paid gem wallet link only if a Play Games profile is already signed in on the device.</p>
 
       <h3>8. Your rights</h3>
       <ol>
@@ -80,6 +83,8 @@
         <li><p>You can opt out of personalized ads by deleting or resetting your advertising ID in Android Settings &gt; Google &gt; Ads. Ads may still be shown.</p></li>
         <li><p>For payments and refunds, you can contact Google Play under its refund policy or email us under the Terms of Service.</p></li>
         <li><p>For any other request to access, correct or delete personal information, restrict processing or withdraw consent, email us at the address below. We reply within 10 days.</p></li>
+        <li><p>Users in Japan may request notification of the purposes of use, disclosure (including records of provision to third parties), correction, addition or deletion, and suspension of use or of provision to third parties under the Act on the Protection of Personal Information; users in Taiwan may request inquiry and review, copies, supplementation or correction, cessation of collection, processing or use, and deletion under Article 3 of the Personal Data Protection Act; and users in the United States may exercise the rights to access, delete, correct and others given by the laws of their state, all by the same email. We do not discriminate against you for exercising your rights.</p></li>
+        <li><p>The Service is an app and does not receive web browser Do Not Track signals. You can opt out of ad tracking as described in item 4.</p></li>
       </ol>
       <p>How to delete your data is also explained on the data deletion page (novasolidgames.github.io/pocketbeattd/data-deletion_en.html).</p>
 
@@ -90,14 +95,24 @@
       <p>Officer: 진용훈 (JIN YONGHUN), Representative, novasolidgames@gmail.com</p>
       <p>Controller: NovaSolidGames, business registration number 395-30-02257, B-dong 1601-ho, 606 Seobusaet-gil, Geumcheon-gu, Seoul, Republic of Korea</p>
 
-      <h3>11. Where the Service is offered</h3>
-      <p>The Service is offered only in the Republic of Korea. We do not sell any user's personal information.</p>
+      <h3>11. Where to seek help</h3>
+      <p>For advice or remedies about privacy, you may contact the following.</p>
+      <ol>
+        <li><p>Republic of Korea: Personal Information Dispute Mediation Committee, 1833-6972, www.kopico.go.kr / Personal Information Infringement Report Center, 118, privacy.kisa.or.kr</p></li>
+        <li><p>Japan: Personal Information Protection Commission, consultation line 03-6457-9849, www.ppc.go.jp</p></li>
+        <li><p>Taiwan: Consumer Protection Committee, Executive Yuan, consumer hotline 1950, www.cpc.ey.gov.tw</p></li>
+        <li><p>United States: Federal Trade Commission, reportfraud.ftc.gov / California Attorney General, oag.ca.gov/privacy</p></li>
+      </ol>
 
-      <h3>12. Changes</h3>
-      <p>If we change this policy, we post the change on the game page (novasolidgames.github.io/pocketbeattd) at least 7 days before it takes effect and note it in the store update notes of the app update that includes it. Important changes, such as a change in the information processed or its purpose, are announced 30 days in advance.</p>
+      <h3>12. Where the Service is offered</h3>
+      <p>The Service is offered in the Republic of Korea, Japan, Taiwan and the United States. We do not sell any user's personal information.</p>
 
-      <h3>13. Effective date</h3>
-      <p>This Privacy Policy takes effect on December 17, 2026. If the Korean and English versions differ, the Korean version prevails.</p>
+      <h3>13. Changes</h3>
+      <p>If we change this policy, we post the change on the game page (novasolidgames.github.io/pocketbeattd) at least 7 days before it takes effect and note it in the store update notes of the app update that includes it. Important changes, such as a change in the information processed or its purpose, are announced 30 days in advance. This policy is published in Korean, English, Japanese and Traditional Chinese with the same content.</p>
+
+      <h3>14. Effective date</h3>
+      <p>This Privacy Policy takes effect on January 22, 2027. Until then the previous policy (novasolidgames.github.io/pocketbeattd/privacy_en_20261217.html) applies.</p>
+      <p>What changed from the previous policy: billing country, test purchase flag and refund and take-back details were added to the server's purchase records and wallet (section 1); looking up the billing country on the device and the Japanese record-date totals were described (sections 1 and 2); 30-day retention after a deletion request (section 3), transfers for users outside Korea (section 6), the rights and help contacts for users in Japan, Taiwan and the United States (sections 8 and 11) and where the Service is offered (section 12) were revised.</p>
     </div>
     <footer></footer>
   </body>
