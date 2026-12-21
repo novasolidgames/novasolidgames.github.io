@@ -39,6 +39,7 @@ h1 { margin: 0; width: min(100%, 48rem); }
 html[lang="ko"] body { word-break: keep-all; overflow-wrap: break-word; }
 html[lang="ja"] body, html[lang="zh-Hant"] body { line-break: strict; overflow-wrap: break-word; }
 .status { margin: 1.5rem 0 0; padding: .3rem .8rem; border: 1px solid #7a4bb0; border-radius: 2rem; background: #1a0f30; }
+.status.rating { margin-top: .6rem; border-color: #4f8f4a; }
 .features { padding-block: clamp(2.5rem, 7vw, 5rem); }
 .features h2 { margin: 0 0 1rem; font-size: clamp(1.6rem, 4vw, 2.25rem); }
 .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
