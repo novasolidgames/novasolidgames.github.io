@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>도토리 휴게소 | NovaSolidGames</title>
+  <meta name="description" content="Acorn Rest Stop is a cozy idle tycoon game. Build a highway rest stop for animals, look after your guests, and keep earning coins while the app is closed.">
+  <meta name="theme-color" content="#7a4a2b">
+  <link rel="canonical" href="https://novasolidgames.github.io/acornreststop/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Acorn Rest Stop">
+  <meta property="og:description" content="Build a highway rest stop for animals.">
+  <meta property="og:url" content="https://novasolidgames.github.io/acornreststop/">
+  <meta property="og:image" content="https://novasolidgames.github.io/acornreststop/assets/cover.png">
+  <link rel="stylesheet" href="site.css">
+  <script src="language.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="shell">
+      <a class="studio" href="../#pathways" data-studio>NovaSolidGames</a>
+      <nav aria-label="Language, 언어, 言語, 語言" class="languages">
+        <a href="?lang=ko" lang="ko" data-language="ko" aria-current="true">한국어</a>
+        <a href="?lang=en" lang="en" data-language="en">EN</a>
+        <a href="?lang=ja" lang="ja" data-language="ja">日本語</a>
+        <a href="?lang=zh" lang="zh-Hant" data-language="zh">繁體中文</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="front">
+      <section class="hero" aria-labelledby="title">
+        <div class="welcome">
+          <h1 id="title">
+            <img class="logo" data-lang="ko" lang="ko" src="assets/logo-ko.png" width="196" height="74" alt="도토리 휴게소">
+            <img class="logo" data-lang="en ja zh" src="assets/logo-en.png" width="196" height="74" alt="Acorn Rest Stop">
+          </h1>
+          <div class="board note">
+            <h2><span data-lang="ko">길가 공터에서 전설의 휴게소까지</span><span data-lang="en">From empty lot to roadside legend</span><span data-lang="ja" lang="ja">道ばたの空き地から伝説のサービスエリアへ</span><span data-lang="zh" lang="zh-Hant">從路邊空地到傳說的休息站</span></h2>
+            <p data-lang="ko">고속도로 옆 공터에 휴게소를 짓고, 차를 타고 온 동물 손님을 맞이하세요. 앱을 꺼 둔 동안에도 휴게소는 코인을 법니다.</p>
+            <p data-lang="en">Build a rest stop beside the highway and welcome the animals who pull in. Your stop keeps earning coins while the app is closed.</p>
+            <p data-lang="ja" lang="ja">高速道路わきの空き地にサービスエリアを建てて、車でやってくる動物のお客さんを迎えましょう。アプリを閉じている間もコインがたまります。</p>
+            <p data-lang="zh" lang="zh-Hant">在高速公路旁的空地蓋起休息站，迎接開車前來的動物客人。關閉遊戲的期間，休息站也會繼續賺取金幣。</p>
+            <p class="status"><span data-lang="ko">Google Play 출시 예정 (한국, 미국, 일본, 대만)</span><span data-lang="en">Coming soon to Google Play (Korea, United States, Japan, Taiwan)</span><span data-lang="ja" lang="ja">Google Play で配信予定（韓国、米国、日本、台湾）</span><span data-lang="zh" lang="zh-Hant">即將於 Google Play 推出（韓國、美國、日本、台灣）</span></p>
+          </div>
+        </div>
+      </section>
+      <div class="road" aria-hidden="true"><i class="car l" style="--n:0;--y:9;--t:34s;--d:-6s;--s:72"></i><i class="car l" style="--n:1;--y:22;--t:26s;--d:-3s;--s:12"></i><i class="car l" style="--n:3;--y:22;--t:26s;--d:-16s;--s:58"></i><i class="car l" style="--n:2;--y:9;--t:34s;--d:-24s;--s:34"></i><i class="car r" style="--n:4;--y:38;--t:24s;--d:-5s;--s:20"></i><i class="car r" style="--n:5;--y:54;--t:30s;--d:-13s;--s:44"></i><i class="car r" style="--n:6;--y:38;--t:24s;--d:-17s;--s:80"></i><i class="car r" style="--n:7;--y:54;--t:30s;--d:-2s;--s:64"></i></div>
+    </div>
+
+    <section class="shell lot" aria-labelledby="build-title">
+      <div class="build">
+        <h2 id="build-title"><span data-lang="ko">빈 땅에 하나씩, 내 마음대로</span><span data-lang="en">Build it your way, piece by piece</span><span data-lang="ja" lang="ja">空き地にひとつずつ、思いのままに</span><span data-lang="zh" lang="zh-Hant">在空地上，隨心所欲慢慢蓋</span></h2>
+        <div class="board scene">
+          <div class="view"><img src="assets/day.png" width="336" height="302" alt=""><img class="night" src="assets/night.png" width="336" height="302" alt=""></div>
+          <div class="switch" role="radiogroup" aria-labelledby="build-title">
+            <input type="radio" name="time" id="day" checked><label for="day"><span data-lang="ko">낮</span><span data-lang="en">Day</span><span data-lang="ja" lang="ja">昼</span><span data-lang="zh" lang="zh-Hant">白天</span></label>
+            <input type="radio" name="time" id="night"><label for="night"><span data-lang="ko">밤</span><span data-lang="en">Night</span><span data-lang="ja" lang="ja">夜</span><span data-lang="zh" lang="zh-Hant">夜晚</span></label>
+          </div>
+        </div>
+        <div class="board text">
+          <p data-lang="ko">화장실과 주차장부터 카페, 회전목마, 대관람차까지 시설과 꾸미기 196가지를 원하는 자리에 놓습니다. 길을 잇고 땅을 넓히면 더 많은 손님을 맞을 수 있습니다.</p>
+          <p data-lang="en">From restrooms and parking to a café, a carousel and a Ferris wheel, there are 196 buildings and decorations to place wherever you like. Lay paths and expand your land to make room for more guests.</p>
+          <p data-lang="ja" lang="ja">トイレや駐車場からカフェ、メリーゴーランド、大観覧車まで、施設と飾りは196種類。好きな場所に置けます。道をつなぎ、土地を広げれば、もっと多くのお客さんを迎えられます。</p>
+          <p data-lang="zh" lang="zh-Hant">從廁所、停車場到咖啡廳、旋轉木馬和摩天輪，共有196種設施與裝飾，可以放在喜歡的位置。鋪好道路、擴大土地，就能迎接更多客人。</p>
+          <p data-lang="ko">해가 지면 가로등이 켜지고 건물 창에 불이 들어옵니다. 그림에서 「밤」을 눌러 보세요.</p>
+          <p data-lang="en">When the sun goes down, the lamps come on and the windows light up. Press “Night” on the picture to see it.</p>
+          <p data-lang="ja" lang="ja">日が暮れると街灯がともり、建物の窓に明かりが入ります。絵の「夜」を押してみてください。</p>
+          <p data-lang="zh" lang="zh-Hant">太陽下山後，路燈亮起，建築的窗戶也會透出燈光。按一下圖片上的「夜晚」看看吧。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell lot" aria-labelledby="guests-title">
+      <h2 id="guests-title"><span data-lang="ko">단골에게 말을 걸어 보세요</span><span data-lang="en">Say hello to the regulars</span><span data-lang="ja" lang="ja">常連さんに声をかけてみよう</span><span data-lang="zh" lang="zh-Hant">和常客打聲招呼吧</span></h2>
+      <div class="guests" role="radiogroup" aria-labelledby="guests-title">
+        <input type="radio" name="guest" id="g0"><label for="g0"><i class="walk" style="--n:0"></i><span class="name"><span data-lang="ko">솔잎</span><span data-lang="en">Pina</span><span data-lang="ja" lang="ja">マツバ</span><span data-lang="zh" lang="zh-Hant">松葉</span></span></label>
+        <div class="say">
+          <q data-lang="ko">이 자리에 앉으면 시가 떠올라요</q><span data-lang="ko">솔잎, 떠돌이 시인</span>
+          <q data-lang="en">Poems come to me in this seat</q><span data-lang="en">Pina, Wandering poet</span>
+          <q data-lang="ja" lang="ja">この席に座ると詩が浮かぶんです</q><span data-lang="ja" lang="ja">マツバ、旅の詩人</span>
+          <q data-lang="zh" lang="zh-Hant">坐在這裡就會浮現詩句</q><span data-lang="zh" lang="zh-Hant">松葉、流浪詩人</span>
+        </div>
+        <input type="radio" name="guest" id="g1"><label for="g1"><i class="walk" style="--n:1"></i><span class="name"><span data-lang="ko">밤톨이</span><span data-lang="en">Chessie</span><span data-lang="ja" lang="ja">クリタ</span><span data-lang="zh" lang="zh-Hant">小栗</span></span></label>
+        <div class="say">
+          <q data-lang="ko">역시 갓 구운 게 최고야!</q><span data-lang="ko">밤톨이, 기차 여행가</span>
+          <q data-lang="en">Fresh from the oven is the best!</q><span data-lang="en">Chessie, Train traveler</span>
+          <q data-lang="ja" lang="ja">やっぱり焼きたてが一番！</q><span data-lang="ja" lang="ja">クリタ、汽車の旅人</span>
+          <q data-lang="zh" lang="zh-Hant">果然剛出爐的最棒！</q><span data-lang="zh" lang="zh-Hant">小栗、火車旅行家</span>
+        </div>
+        <input type="radio" name="guest" id="g2"><label for="g2"><i class="walk" style="--n:2"></i><span class="name"><span data-lang="ko">통통이</span><span data-lang="en">Hoppy</span><span data-lang="ja" lang="ja">ピョンタ</span><span data-lang="zh" lang="zh-Hant">跳跳</span></span></label>
+        <div class="say">
+          <q data-lang="ko">딱 1분만 쉬고 출발!</q><span data-lang="ko">통통이, 번개 배달부</span>
+          <q data-lang="en">Just one minute, then I'm off!</q><span data-lang="en">Hoppy, Lightning courier</span>
+          <q data-lang="ja" lang="ja">1分だけ休んで出発！</q><span data-lang="ja" lang="ja">ピョンタ、いなずま配達員</span>
+          <q data-lang="zh" lang="zh-Hant">只休息1分鐘就出發！</q><span data-lang="zh" lang="zh-Hant">跳跳、閃電快遞員</span>
+        </div>
+        <input type="radio" name="guest" id="g3"><label for="g3"><i class="walk" style="--n:3"></i><span class="name"><span data-lang="ko">큰바위</span><span data-lang="en">Boulder</span><span data-lang="ja" lang="ja">大岩さん</span><span data-lang="zh" lang="zh-Hant">大岩</span></span></label>
+        <div class="say">
+          <q data-lang="ko">그늘이 참 시원하구먼</q><span data-lang="ko">큰바위, 산지기</span>
+          <q data-lang="en">This shade sure is nice</q><span data-lang="en">Boulder, Mountain ranger</span>
+          <q data-lang="ja" lang="ja">日かげがほんに涼しいのう</q><span data-lang="ja" lang="ja">大岩さん、山の番人</span>
+          <q data-lang="zh" lang="zh-Hant">樹蔭真是涼快啊</q><span data-lang="zh" lang="zh-Hant">大岩、守山人</span>
+        </div>
+        <input type="radio" name="guest" id="g4"><label for="g4"><i class="walk" style="--n:4"></i><span class="name"><span data-lang="ko">살구</span><span data-lang="en">Apricot</span><span data-lang="ja" lang="ja">アンズ</span><span data-lang="zh" lang="zh-Hant">小杏</span></span></label>
+        <div class="say">
+          <q data-lang="ko">이번엔 꼭 안 놓칠 거야!</q><span data-lang="ko">살구, 풍선 모으는 아이</span>
+          <q data-lang="en">This time I won't let go!</q><span data-lang="en">Apricot, Balloon collector</span>
+          <q data-lang="ja" lang="ja">今度はぜったい離さない！</q><span data-lang="ja" lang="ja">アンズ、風船を集める子</span>
+          <q data-lang="zh" lang="zh-Hant">這次絕對不會放手！</q><span data-lang="zh" lang="zh-Hant">小杏、收集氣球的孩子</span>
+        </div>
+        <input type="radio" name="guest" id="g5"><label for="g5"><i class="walk" style="--n:5"></i><span class="name"><span data-lang="ko">찰칵</span><span data-lang="en">Click</span><span data-lang="ja" lang="ja">パシャ</span><span data-lang="zh" lang="zh-Hant">喀嚓</span></span></label>
+        <div class="say">
+          <q data-lang="ko">오늘 빛이 정말 좋네</q><span data-lang="ko">찰칵, 길 위의 사진가</span>
+          <q data-lang="en">The light is lovely today</q><span data-lang="en">Click, Roadside photographer</span>
+          <q data-lang="ja" lang="ja">今日は光が本当にいいね</q><span data-lang="ja" lang="ja">パシャ、道の上の写真家</span>
+          <q data-lang="zh" lang="zh-Hant">今天的光線真好</q><span data-lang="zh" lang="zh-Hant">喀嚓、路上的攝影師</span>
+        </div>
+        <input type="radio" name="guest" id="g6"><label for="g6"><i class="walk" style="--n:6"></i><span class="name"><span data-lang="ko">꽁꽁</span><span data-lang="en">Frosty</span><span data-lang="ja" lang="ja">コチコチ</span><span data-lang="zh" lang="zh-Hant">凍凍</span></span></label>
+        <div class="say">
+          <q data-lang="ko">아, 이제 살 것 같다!</q><span data-lang="ko">꽁꽁, 얼음 장수</span>
+          <q data-lang="en">Ahh, now I feel alive!</q><span data-lang="en">Frosty, Ice seller</span>
+          <q data-lang="ja" lang="ja">あ～、生き返る！</q><span data-lang="ja" lang="ja">コチコチ、氷売り</span>
+          <q data-lang="zh" lang="zh-Hant">啊，總算活過來了！</q><span data-lang="zh" lang="zh-Hant">凍凍、賣冰商人</span>
+        </div>
+        <input type="radio" name="guest" id="g7" checked><label for="g7"><i class="walk" style="--n:7"></i><span class="name"><span data-lang="ko">꽥 선생님</span><span data-lang="en">Teacher Quack</span><span data-lang="ja" lang="ja">ガア先生</span><span data-lang="zh" lang="zh-Hant">呱呱老師</span></span></label>
+        <div class="say">
+          <q data-lang="ko">하나, 둘, 셋… 다 있네!</q><span data-lang="ko">꽥 선생님, 소풍 선생님</span>
+          <q data-lang="en">One, two, three… all here!</q><span data-lang="en">Teacher Quack, Field trip teacher</span>
+          <q data-lang="ja" lang="ja">いち、に、さん…みんないる！</q><span data-lang="ja" lang="ja">ガア先生、遠足の先生</span>
+          <q data-lang="zh" lang="zh-Hant">一、二、三…都到齊了！</q><span data-lang="zh" lang="zh-Hant">呱呱老師、遠足老師</span>
+        </div>
+        <input type="radio" name="guest" id="g8"><label for="g8"><i class="walk" style="--n:8"></i><span class="name"><span data-lang="ko">도톰이</span><span data-lang="en">Chubby</span><span data-lang="ja" lang="ja">ぽっちゃん</span><span data-lang="zh" lang="zh-Hant">胖胖</span></span></label>
+        <div class="say">
+          <q data-lang="ko">이 맛은 별 다섯!</q><span data-lang="ko">도톰이, 맛집 탐험가</span>
+          <q data-lang="en">This gets five stars!</q><span data-lang="en">Chubby, Food explorer</span>
+          <q data-lang="ja" lang="ja">この味は星5つ！</q><span data-lang="ja" lang="ja">ぽっちゃん、グルメ探検家</span>
+          <q data-lang="zh" lang="zh-Hant">這味道值得五顆星！</q><span data-lang="zh" lang="zh-Hant">胖胖、美食探險家</span>
+        </div>
+        <input type="radio" name="guest" id="g9"><label for="g9"><i class="walk" style="--n:9"></i><span class="name"><span data-lang="ko">대나무 기장</span><span data-lang="en">Captain Bamboo</span><span data-lang="ja" lang="ja">竹の機長</span><span data-lang="zh" lang="zh-Hant">竹子機長</span></span></label>
+        <div class="say">
+          <q data-lang="ko">이륙 준비 완료!</q><span data-lang="ko">대나무 기장, 은퇴한 비행사</span>
+          <q data-lang="en">Ready for takeoff!</q><span data-lang="en">Captain Bamboo, Retired pilot</span>
+          <q data-lang="ja" lang="ja">離陸準備完了！</q><span data-lang="ja" lang="ja">竹の機長、引退した飛行士</span>
+          <q data-lang="zh" lang="zh-Hant">準備起飛！</q><span data-lang="zh" lang="zh-Hant">竹子機長、退休飛行員</span>
+        </div>
+        <input type="radio" name="guest" id="g10"><label for="g10"><i class="walk" style="--n:10"></i><span class="name"><span data-lang="ko">밤길이</span><span data-lang="en">Nightie</span><span data-lang="ja" lang="ja">ヨミチ</span><span data-lang="zh" lang="zh-Hant">夜路</span></span></label>
+        <div class="say">
+          <q data-lang="ko">이 한 잔이면 아침까지 거뜬해</q><span data-lang="ko">밤길이, 밤길 운전사</span>
+          <q data-lang="en">One cup and I'm good till morning</q><span data-lang="en">Nightie, Night driver</span>
+          <q data-lang="ja" lang="ja">この1杯で朝まで平気さ</q><span data-lang="ja" lang="ja">ヨミチ、夜道の運転手</span>
+          <q data-lang="zh" lang="zh-Hant">喝這一杯就能開到早上</q><span data-lang="zh" lang="zh-Hant">夜路、夜班司機</span>
+        </div>
+        <input type="radio" name="guest" id="g11"><label for="g11"><i class="walk" style="--n:11"></i><span class="name"><span data-lang="ko">열매 박사</span><span data-lang="en">Dr. Nutley</span><span data-lang="ja" lang="ja">木の実博士</span><span data-lang="zh" lang="zh-Hant">果果博士</span></span></label>
+        <div class="say">
+          <q data-lang="ko">음, 아주 훌륭한 표본이야</q><span data-lang="ko">열매 박사, 도토리 박사</span>
+          <q data-lang="en">Mm, a splendid specimen</q><span data-lang="en">Dr. Nutley, Acorn scholar</span>
+          <q data-lang="ja" lang="ja">うむ、実にすばらしい標本だ</q><span data-lang="ja" lang="ja">木の実博士、どんぐり博士</span>
+          <q data-lang="zh" lang="zh-Hant">哦，非常出色的標本</q><span data-lang="zh" lang="zh-Hant">果果博士、橡實學者</span>
+        </div>
+        <input type="radio" name="guest" id="g12"><label for="g12"><i class="walk" style="--n:12"></i><span class="name"><span data-lang="ko">빗방울</span><span data-lang="en">Raindrop</span><span data-lang="ja" lang="ja">アマツブ</span><span data-lang="zh" lang="zh-Hant">雨滴</span></span></label>
+        <div class="say">
+          <q data-lang="ko">물소리가 참 좋다</q><span data-lang="ko">빗방울, 우산 장수</span>
+          <q data-lang="en">The water sounds so nice</q><span data-lang="en">Raindrop, Umbrella seller</span>
+          <q data-lang="ja" lang="ja">水の音がいいなあ</q><span data-lang="ja" lang="ja">アマツブ、かさ売り</span>
+          <q data-lang="zh" lang="zh-Hant">水聲真好聽</q><span data-lang="zh" lang="zh-Hant">雨滴、賣傘商人</span>
+        </div>
+        <input type="radio" name="guest" id="g13"><label for="g13"><i class="walk" style="--n:13"></i><span class="name"><span data-lang="ko">몽실 할머니</span><span data-lang="en">Granny Fluff</span><span data-lang="ja" lang="ja">モコばあちゃん</span><span data-lang="zh" lang="zh-Hant">綿綿奶奶</span></span></label>
+        <div class="say">
+          <q data-lang="ko">아이고, 발이 다 녹는다</q><span data-lang="ko">몽실 할머니, 양털 장수</span>
+          <q data-lang="en">Oh my, my feet are melting</q><span data-lang="en">Granny Fluff, Wool seller</span>
+          <q data-lang="ja" lang="ja">ああ、足がとろけるねえ</q><span data-lang="ja" lang="ja">モコばあちゃん、羊毛売り</span>
+          <q data-lang="zh" lang="zh-Hant">哎呀，腳都要融化了</q><span data-lang="zh" lang="zh-Hant">綿綿奶奶、賣羊毛的</span>
+        </div>
+      </div>
+      <div class="board under">
+        <p data-lang="ko">토끼, 여우, 곰부터 고슴도치까지 열네 종류의 동물이 찾아옵니다. 배고픔과 피로, 심심함을 달래 줄 곳을 마련해 주세요. 단골이 기분 좋게 돌아가면 하트가 차고, 하트가 가득 차면 자기 이야기를 들려줍니다.</p>
+        <p data-lang="en">Fourteen kinds of animals stop by, from rabbits, foxes and bears to hedgehogs. Give them somewhere to eat, rest and have fun. Each time a regular leaves happy, their heart fills a little, and a full heart means a story.</p>
+        <p data-lang="ja" lang="ja">ウサギ、キツネ、クマからハリネズミまで、14種類の動物がやってきます。空腹や疲れ、退屈をいやす場所を用意しましょう。常連さんが満足して帰るとハートがたまり、いっぱいになると自分の物語を聞かせてくれます。</p>
+        <p data-lang="zh" lang="zh-Hant">從兔子、狐狸、熊到刺蝟，共有十四種動物會來訪。為他們準備能填飽肚子、消除疲勞和打發無聊的地方吧。常客開心離開時會累積愛心，愛心集滿後，就會說起自己的故事。</p>
+      </div>
+    </section>
+
+    <section class="shell lot" aria-labelledby="themes-title">
+      <h2 id="themes-title"><span data-lang="ko">분위기를 바꾸는 테마 일곱 가지</span><span data-lang="en">Seven themes for a new look</span><span data-lang="ja" lang="ja">雰囲気が変わる7つのテーマ</span><span data-lang="zh" lang="zh-Hant">七種主題，換個風景</span></h2>
+      <ul class="themes">
+        <li><img src="assets/theme0.png" width="138" height="144" alt=""><span data-lang="ko">벚꽃</span><span data-lang="en">Cherry Blossom</span><span data-lang="ja" lang="ja">桜</span><span data-lang="zh" lang="zh-Hant">櫻花</span></li>
+        <li><img src="assets/theme1.png" width="138" height="144" alt=""><span data-lang="ko">단풍</span><span data-lang="en">Maple</span><span data-lang="ja" lang="ja">紅葉</span><span data-lang="zh" lang="zh-Hant">楓葉</span></li>
+        <li><img src="assets/theme2.png" width="166" height="108" alt=""><span data-lang="ko">조선</span><span data-lang="en">Joseon</span><span data-lang="ja" lang="ja">韓屋</span><span data-lang="zh" lang="zh-Hant">韓屋</span></li>
+        <li><img src="assets/theme3.png" width="156" height="162" alt=""><span data-lang="ko">버섯</span><span data-lang="en">Mushroom</span><span data-lang="ja" lang="ja">キノコ</span><span data-lang="zh" lang="zh-Hant">蘑菇</span></li>
+        <li><img src="assets/theme4.png" width="162" height="208" alt=""><span data-lang="ko">나무</span><span data-lang="en">Tree</span><span data-lang="ja" lang="ja">木</span><span data-lang="zh" lang="zh-Hant">樹木</span></li>
+        <li><img src="assets/theme5.png" width="146" height="144" alt=""><span data-lang="ko">여름</span><span data-lang="en">Summer</span><span data-lang="ja" lang="ja">夏</span><span data-lang="zh" lang="zh-Hant">夏天</span></li>
+        <li><img src="assets/theme6.png" width="144" height="144" alt=""><span data-lang="ko">겨울</span><span data-lang="en">Winter</span><span data-lang="ja" lang="ja">冬</span><span data-lang="zh" lang="zh-Hant">冬天</span></li>
+      </ul>
+    </section>
+
+    <section class="shell lot" aria-labelledby="screens-title">
+      <h2 id="screens-title"><span data-lang="ko">한 손으로 즐기는 세로 화면</span><span data-lang="en">Made to play with one hand</span><span data-lang="ja" lang="ja">片手で気軽に遊べます</span><span data-lang="zh" lang="zh-Hant">單手就能玩的直向畫面</span></h2>
+      <div class="screens">
+        <figure class="board"><img data-lang="ko" src="assets/screen-ghost-ko.png" width="585" height="1050" loading="lazy" alt=""><img data-lang="en" src="assets/screen-ghost-en.png" width="585" height="1050" loading="lazy" alt=""><img data-lang="ja" src="assets/screen-ghost-ja.png" width="585" height="1050" loading="lazy" alt=""><img data-lang="zh" src="assets/screen-ghost-zh.png" width="585" height="1050" loading="lazy" alt="">
+          <figcaption><span data-lang="ko">끌어서 자리를 정하고 짓습니다.</span><span data-lang="en">Drag to choose a spot, then build.</span><span data-lang="ja" lang="ja">ドラッグで場所を決めて建てます。</span><span data-lang="zh" lang="zh-Hant">拖曳選好位置，再動工建造。</span></figcaption>
+        </figure>
+        <figure class="board"><img data-lang="ko" src="assets/screen-guest-ko.png" width="585" height="1050" loading="lazy" alt=""><img data-lang="en" src="assets/screen-guest-en.png" width="585" height="1050" loading="lazy" alt=""><img data-lang="ja" src="assets/screen-guest-ja.png" width="585" height="1050" loading="lazy" alt=""><img data-lang="zh" src="assets/screen-guest-zh.png" width="585" height="1050" loading="lazy" alt="">
+          <figcaption><span data-lang="ko">손님을 누르면 무엇이 필요한지 보입니다.</span><span data-lang="en">Tap a guest to see what they need.</span><span data-lang="ja" lang="ja">お客さんをタップすると、必要なものが分かります。</span><span data-lang="zh" lang="zh-Hant">點一下客人，就能看到他們需要什麼。</span></figcaption>
+        </figure>
+        <figure class="board"><img data-lang="ko" src="assets/screen-theme-ko.png" width="585" height="1050" loading="lazy" alt=""><img data-lang="en" src="assets/screen-theme-en.png" width="585" height="1050" loading="lazy" alt=""><img data-lang="ja" src="assets/screen-theme-ja.png" width="585" height="1050" loading="lazy" alt=""><img data-lang="zh" src="assets/screen-theme-zh.png" width="585" height="1050" loading="lazy" alt="">
+          <figcaption><span data-lang="ko">테마로 휴게소의 분위기를 맞춥니다.</span><span data-lang="en">Pick a theme to set the mood of your stop.</span><span data-lang="ja" lang="ja">テーマでサービスエリアの雰囲気をそろえます。</span><span data-lang="zh" lang="zh-Hant">用主題統一休息站的風格。</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="shell lot last">
+      <section class="board" aria-labelledby="info-title">
+        <h2 id="info-title"><span data-lang="ko">이용 정보</span><span data-lang="en">Game information</span><span data-lang="ja" lang="ja">ご利用案内</span><span data-lang="zh" lang="zh-Hant">遊戲資訊</span></h2>
+        <dl class="info">
+          <div><dt><span data-lang="ko">기기</span><span data-lang="en">Device</span><span data-lang="ja" lang="ja">対応端末</span><span data-lang="zh" lang="zh-Hant">支援裝置</span></dt><dd><span data-lang="ko">Android 8.0 이상</span><span data-lang="en">Android 8.0 or later</span><span data-lang="ja" lang="ja">Android 8.0 以上</span><span data-lang="zh" lang="zh-Hant">Android 8.0 以上</span></dd></div>
+          <div><dt><span data-lang="ko">가격</span><span data-lang="en">Price</span><span data-lang="ja" lang="ja">価格</span><span data-lang="zh" lang="zh-Hant">價格</span></dt><dd><span data-lang="ko">무료입니다. 앱 안에서 따로 파는 상품이 있으며 Google Play로 결제합니다.</span><span data-lang="en">Free to play. Optional items are sold in the app through Google Play.</span><span data-lang="ja" lang="ja">基本無料です。アプリ内で販売する有料商品があり、お支払いは Google Play で行います。</span><span data-lang="zh" lang="zh-Hant">免費遊玩。遊戲內另有需付費購買的商品，並透過 Google Play 付款。</span></dd></div>
+          <div><dt><span data-lang="ko">광고</span><span data-lang="en">Ads</span><span data-lang="ja" lang="ja">広告</span><span data-lang="zh" lang="zh-Hant">廣告</span></dt><dd><span data-lang="ko">보상을 받으려고 직접 고를 때만 나옵니다.</span><span data-lang="en">Shown only when you choose to watch one for a reward.</span><span data-lang="ja" lang="ja">報酬を受け取るために自分で選んだときだけ表示されます。</span><span data-lang="zh" lang="zh-Hant">只有在您為了獲得獎勵而選擇觀看時才會播放。</span></dd></div>
+          <div><dt><span data-lang="ko">인터넷</span><span data-lang="en">Internet</span><span data-lang="ja" lang="ja">インターネット</span><span data-lang="zh" lang="zh-Hant">網路連線</span></dt><dd><span data-lang="ko">없어도 할 수 있습니다. 광고, 구매, 구매한 도토리 사용, 클라우드 저장에는 연결이 필요합니다.</span><span data-lang="en">You can play offline. Ads, purchases, spending purchased acorns and cloud save need a connection.</span><span data-lang="ja" lang="ja">オフラインでも遊べます。広告、購入、購入したどんぐりの使用、クラウドセーブには接続が必要です。</span><span data-lang="zh" lang="zh-Hant">可離線遊玩。觀看廣告、購買、使用購買的橡實以及雲端存檔需要連線。</span></dd></div>
+          <div><dt><span data-lang="ko">저장</span><span data-lang="en">Saving</span><span data-lang="ja" lang="ja">セーブ</span><span data-lang="zh" lang="zh-Hant">存檔</span></dt><dd><span data-lang="ko">기기에 저장합니다. Google Play 게임즈에 로그인하면 클라우드에도 저장할 수 있습니다.</span><span data-lang="en">Saved on your device. Sign in to Google Play Games to save to the cloud as well.</span><span data-lang="ja" lang="ja">端末に保存します。Google Play ゲームズにログインすると、クラウドにも保存できます。</span><span data-lang="zh" lang="zh-Hant">儲存在裝置上。登入 Google Play 遊戲後，也可以儲存到雲端。</span></dd></div>
+          <div><dt><span data-lang="ko">언어</span><span data-lang="en">Languages</span><span data-lang="ja" lang="ja">言語</span><span data-lang="zh" lang="zh-Hant">語言</span></dt><dd><span data-lang="ko">한국어, 영어, 일본어, 번체 중국어</span><span data-lang="en">Korean, English, Japanese, Traditional Chinese</span><span data-lang="ja" lang="ja">韓国語、英語、日本語、繁体字中国語</span><span data-lang="zh" lang="zh-Hant">韓文、英文、日文、繁體中文</span></dd></div>
+          <div><dt><span data-lang="ko">대상 나이</span><span data-lang="en">Age</span><span data-lang="ja" lang="ja">対象年齢</span><span data-lang="zh" lang="zh-Hant">適用年齡</span></dt><dd><span data-lang="ko">만 14세 이상</span><span data-lang="en">14 and over</span><span data-lang="ja" lang="ja">14歳以上</span><span data-lang="zh" lang="zh-Hant">14歲以上</span></dd></div>
+          <div data-lang="zh" lang="zh-Hant"><dt>遊戲分級</dt><dd>取得分級後，將於推出前在本頁公告。</dd></div>
+          <div data-lang="zh" lang="zh-Hant"><dt>未成年人</dt><dd>未滿18歲之使用者，應由其法定代理人閱讀、了解並同意使用條款後，方得使用本遊戲。</dd></div>
+          <div><dt><span data-lang="ko">문의</span><span data-lang="en">Contact</span><span data-lang="ja" lang="ja">お問い合わせ</span><span data-lang="zh" lang="zh-Hant">聯絡方式</span></dt><dd><span data-lang="ko"><a href="mailto:novasolidgames@gmail.com">novasolidgames@gmail.com</a></span><span data-lang="en"><a href="mailto:novasolidgames@gmail.com">novasolidgames@gmail.com</a></span><span data-lang="ja" lang="ja"><a href="mailto:novasolidgames@gmail.com">novasolidgames@gmail.com</a></span><span data-lang="zh" lang="zh-Hant"><a href="mailto:novasolidgames@gmail.com">novasolidgames@gmail.com</a></span></dd></div>
+        </dl>
+      </section>
+      <section class="board" id="notice" aria-labelledby="notice-title">
+        <h2 id="notice-title"><span data-lang="ko">공지</span><span data-lang="en">Notices</span><span data-lang="ja" lang="ja">お知らせ</span><span data-lang="zh" lang="zh-Hant">公告</span></h2>
+        <!-- 새 공지는 날짜와 함께 이 아래에 네 언어로 넣는다 -->
+        <p data-lang="ko">아직 새 소식이 없습니다. 약관 변경, 서버 점검, 서비스 종료처럼 중요한 일은 이곳에 알립니다.</p>
+        <p data-lang="en">Nothing new yet. Changes to the terms, server maintenance and the end of the service will be announced here.</p>
+        <p data-lang="ja" lang="ja">まだ新しいお知らせはありません。規約の変更、サーバーメンテナンス、サービスの終了など、大切なお知らせはここに掲載します。</p>
+        <p data-lang="zh" lang="zh-Hant">目前沒有新消息。條款變更、伺服器維護、終止服務等重要事項，將在此公告。</p>
+      </section>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="shell">
+      <a href="../#pathways" data-studio><span data-lang="en">All NovaSolidGames titles</span><span data-lang="ko">NovaSolidGames 게임 목록</span><span data-lang="ja" lang="ja">NovaSolidGames のゲーム一覧</span><span data-lang="zh" lang="zh-Hant">NovaSolidGames 遊戲一覽</span></a>
+      <nav class="policies" aria-label="Contact, 문의">
+        <a href="mailto:novasolidgames@gmail.com"><span data-lang="en">Contact</span><span data-lang="ko">문의</span><span data-lang="ja" lang="ja">お問い合わせ</span><span data-lang="zh" lang="zh-Hant">聯絡我們</span></a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
