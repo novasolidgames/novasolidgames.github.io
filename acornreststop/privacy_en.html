@@ -12,110 +12,63 @@
     </header>
     <div style="word-break: break-word; word-wrap: break-word; margin: 50px 3% 50px;" class="policy_container">
       <h1>Privacy Policy</h1>
+      <p>This policy explains the personal information NovaSolidGames (“we”) handles in the game Acorn Rest Stop (Korean title: 도토리 휴게소). There is no sign-up, and the game does not receive your phone number or payment method details.</p>
 
-      <h3>Summary</h3>
-      <p>Acorn Rest Stop (Korean title: 도토리 휴게소; the “Service”) has no sign-up. Your game progress is stored on your device, and NovaSolidGames (“we”) keeps the balance of golden acorns bought with money (paid acorns), the end time of a period pass, and purchase and spending records on our server (Google Firebase) under an anonymous user ID. If you are signed in to Google Play Games, we link that ID to your Play Games profile (player ID, display name, profile picture address) so that you can get back what you bought after reinstalling, and your achievements and a copy of your progress (cloud save) are stored by Google. We do not automatically collect your email address or phone number. The Service shows rewarded ads and sells paid products through Google Play billing. Information needed for ads, payments and Google Play Games goes directly from your device to Google and the other providers below and is handled under their own policies.</p>
-      <p>We keep this policy under Article 30 of the Korean Personal Information Protection Act to protect users' personal information and rights. It also includes what the laws of the United States, Japan and Taiwan require for users living there (sections 6, 8 and 11).</p>
-
-      <h3>1. Information processed and how it is collected</h3>
+      <h3>1. Information we handle and why</h3>
       <ol>
-        <li><p>Kept on our server (Google Firebase): when the game connects to the internet, Firebase anonymous authentication creates one anonymous user ID for you, and under that ID we keep the following. We do not ask for or automatically receive your real name, contact details, payment method or location.</p>
-          <p>· Play Games link (if you are signed in to Google Play Games): Play Games player ID, display name, profile picture address and sign-in time. Firebase Authentication verifies and stores them using a one-time authorization code the game receives from Google.</p>
-          <p>· Paid acorn wallet: paid acorn balance and its breakdown by billing country, the end time of a period pass, and the number of paid acorns taken back after a refund (for the in-game notice).</p>
-          <p>· Purchase records: product ID, store order number, an irreversible hash of the purchase token, billing country (as reported by Google Play), whether it is a test purchase, paid acorns and pass days granted, purchase state (granted, refunded), refund and take-back details, time.</p>
-          <p>· Spending records: for each paid acorn spend, the request number, amount, what it was spent on (e.g. unlocking a skin), whether it was undone, time.</p>
-          <p>· Records of merging or moving wallets: if the Play Games account you signed in to already has a wallet, or if we moved a wallet to a new device at your request, the two user IDs and the time.</p>
-          <p>· Access logs: IP address, request time and error records when the server functions are called (Google Cloud logs).</p>
-          <p>· Aggregate records: the total unused balance of paid acorns bought in Japan on the record dates (March 31 and September 30). Only totals that identify no one are kept.</p></li>
-        <li><p>Inquiries: if you email us, we receive your email address, your message, and any order number or support number (the anonymous user ID above) you give us.</p></li>
-        <li><p>Stored on your device: your rest stop (land, roads, facilities and their levels, work in progress), coins, free acorns and a copy of the paid acorn balance and pass period received from the server, unlocked facilities and skins, your grade, records of rewards claimed such as goals and attendance, ad reward counts, the guest and facility notebook, the ledger, the last save time (used to calculate away rewards), settings (language, sound, music, vibration, keep screen on, frame rate, goal guide and so on), your consent record, and order confirmation records for paid products. This information is not sent to us (the server wallet above is the original for paid acorns and the pass period) and is erased from your device when you uninstall the app or clear its data in the device settings.</p></li>
-        <li><p>Google Play Games (optional): if you are signed in to Google Play Games, the game sends the following to Google through Google Play Games services. Our server does not receive this achievement and cloud save information; Google stores and processes it with your Play Games profile.</p>
-          <p>· Achievements: the achievements you have unlocked and your progress.</p>
-          <p>· Cloud save: a copy of your game progress and settings from the device information above (purchase records are included in the copy, but another device keeps its own values when loading; your consent record is not included). It is used to recover your progress on another device or after reinstalling.</p></li>
-        <li><p>In-app purchases (optional): payments for paid products are handled by the Google Play billing system; we do not receive your payment method. Our server verifies purchases with the Google Play Developer API before paid products are granted, and fetches the list of refunded or cancelled purchases once a day to take them back. The game checks the store's purchase records (product ID, order number, purchase state) to restore purchases and revoke refunded ones. A hashed form of your anonymous user ID is sent to Google Play with each purchase so that another person's purchase record cannot be used. The game looks up your Google Play billing country on the device only to decide whether to show notices required in that country (the Japanese Specified Commercial Transactions Act notation); it does not store it or send it to us.</p></li>
-        <li><p>Ads: the SDKs of our ad providers (Unity Technologies / ironSource LevelPlay and Unity Ads, Google AdMob) may process your advertising ID (Android advertising ID), device model, operating system, language, IP address and the approximate location inferred from it, ad impression and click records, and diagnostic information. Ads appear only when you choose to watch one for a reward. To decide whether ads can be offered in your country, the game checks the device's region setting and the country of the mobile network on the device only; it does not store them or send them to us.</p></li>
-        <li><p>Age information: the Service does not ask your age. It checks the age information provided by Google Play (Play Age Signals) on your device only to decide whether to switch to child-directed ads and whether to show the Google Play Games sign-in screen, and does not store it or send it to us.</p></li>
+        <li><p>Paid acorns and purchases (our server): anonymous user ID, balance and spending records of acorns you bought, end time of period passes, and purchase records (product, order number, an irreversibly converted purchase token, billing country, delivery and refund details). Used to deliver and refund products and to comply with the laws of each country.</p></li>
+        <li><p>If you sign in to Google Play Games (our server): player ID, display name, profile picture address and link records. Used so you can get back acorns and passes you bought after reinstalling the app. Achievements and cloud saves are stored by Google.</p></li>
+        <li><p>Access logs (our server): IP address, request time and error records. Used to run the server and prevent abuse.</p></li>
+        <li><p>Inquiries: your email address and message. Used to reply.</p></li>
+        <li><p>Ads: ad providers receive your advertising ID, device information, IP address and approximate location, ad records, purchase history and time spent in the app directly from your device, and use them to show (including personalized ads) and measure ads.</p></li>
+        <li><p>Payments: handled by Google Play. The Unity purchasing software in the game sends purchase and device information to Unity.</p></li>
+        <li><p>Used only on your device: game progress, settings, your consent record, country information (to decide which notices and whether ads are offered) and age information from Google Play (to decide whether to show the Google Play Games sign-in screen). These are not sent to us, and age information is not used for ads.</p></li>
+      </ol>
+      <p>We handle items 1, 2 and 4 to perform our contract with you, keep purchase records because the law requires it, and handle item 3 for our legitimate interest in protecting the server, without separate consent.</p>
+
+      <h3>2. Retention and deletion</h3>
+      <ol>
+        <li><p>We keep information on our server until you ask us to delete it, and erase it permanently within 10 days after we verify your request. It may remain for up to 7 more days in backups and up to 180 days in Google's systems.</p></li>
+        <li><p>Purchase records are kept for 5 years under the Korean Act on Consumer Protection in Electronic Commerce, and inquiry records for 3 years, and then deleted. Access logs are deleted after 30 days.</p></li>
+        <li><p>Information on your device is deleted when you delete the app or its data.</p></li>
       </ol>
 
-      <h3>2. Purposes</h3>
-      <ol>
-        <li><p>To save your progress on your device so you can continue playing, to calculate rewards while you are away, and, if you are signed in to Google Play Games, to let you recover your progress on another device or after reinstalling through cloud save.</p></li>
-        <li><p>To provide Google Play Games achievements.</p></li>
-        <li><p>To grant, apply and restore paid products, to keep the paid acorn balance and pass period, to let you get them back after reinstalling or on another device, to revoke or take back refunded purchases, and to handle refund and withdrawal requests. To prevent fraudulent use of payments and paid acorns.</p></li>
-        <li><p>To comply with the laws of each billing country (such as calculating and reporting the unused balance on the record dates under Japan's Payment Services Act).</p></li>
-        <li><p>To show rewarded ads and grant ad rewards, and to apply child-directed ads to users the store reports as minors. Ad fraud prevention and measurement are performed by the ad providers.</p></li>
-        <li><p>To answer your inquiries.</p></li>
-      </ol>
-
-      <h3>3. Retention</h3>
-      <p>Information on your device stays there until you uninstall the app or clear its data.</p>
-      <p>The user ID, Play Games link, paid acorn wallet, spending records and records of merging or moving wallets on our server are kept until you ask us to delete them and are deleted within 10 days after we verify a deletion request. Purchase records are kept for 5 years as records of payment and supply under the Korean Act on Consumer Protection in Electronic Commerce. Access logs are deleted automatically after 30 days. Server backups for emergencies are made every day and deleted automatically after 7 days, so deleted information may remain in backups for up to 7 more days.</p>
-      <p>Google Play Games achievements and cloud saves stay with Google until you delete this game's data in Play Games or delete your Play Games profile. Inquiry emails are deleted once handled, except records the law requires us to keep (such as records of consumer complaints or disputes for 3 years). Information processed by the ad and payment providers is kept under their own policies.</p>
-
-      <h3>4. Deletion</h3>
-      <p>Server data is deleted so that it cannot be recovered when its retention period ends or when you ask us to delete it (purchase records the law requires us to keep are deleted after that period). Device data is erased when you uninstall the app or clear its data, and we cannot restore it because we keep no copy of your game progress (you can load your Google Play Games cloud save if you have one). Clearing app data does not delete the information on our server or your Google Play Games data; delete them as described in section 8. Inquiry emails past their retention period are deleted so that they cannot be recovered.</p>
-
-      <h3>5. Disclosure to third parties</h3>
-      <p>We do not share or sell your personal information. For ads, payments and Google Play Games, each provider's software (SDK) built into the game sends the information it needs directly from your device to the providers below, and each provider handles it under its own policy. We do not receive information collected by the ad providers. The ad SDKs may use the advertising ID and ad records to show ads matched to your interests (personalized ads); section 8 explains how to opt out. Our server is operated by the processor below (Google).</p>
-
-      <h3>6. Processors and international transfers</h3>
-      <p>The providers below receive information over the internet when the related feature runs while you use the app, and information may be transferred to their servers outside Korea. Our server (Google Firebase) processes information on our instructions as our processor; the other providers process it under their own policies. If you do not want this transfer, you can play offline, but then ad rewards, buying paid products and paid acorns are not available.</p>
+      <h3>3. Processors and transfers abroad</h3>
+      <p>We do not provide personal information on our server to third parties. The providers below receive and process information over the internet when you use the related features.</p>
       <table>
         <thead>
-          <tr><th><p>Provider, country</p></th><th><p>Purpose</p></th><th><p>Information</p></th></tr>
+          <tr><th><p>Provider (country)</p></th><th><p>Purpose</p></th><th><p>Information</p></th></tr>
         </thead>
         <tbody>
-          <tr><td><p>Google LLC - Firebase (Authentication, Cloud Functions, Cloud Firestore), United States (authentication) and Republic of Korea, Seoul region (wallet and records)</p></td><td><p>Operating our server (processor): anonymous authentication and Play Games account link, paid acorn wallet, purchase verification and refund take-back (retention: as in sections 3 and 4)</p></td><td><p>Anonymous user ID, Play Games player ID, display name and profile picture address (when signed in), paid acorn balance and pass period, purchase and spending records, IP address and access logs</p></td></tr>
-          <tr><td><p>Google LLC, United States</p></td><td><p>Payments (Google Play billing), purchase restore and refund checks, age information (Play Age Signals), app update check (Play in-app updates)</p></td><td><p>Order and purchase confirmation, age information, app version</p></td></tr>
-          <tr><td><p>Google LLC - Google Play Games services, United States</p></td><td><p>Sign-in, achievements, cloud save (when signed in)</p></td><td><p>Play Games player ID, achievement progress, copy of game progress</p></td></tr>
-          <tr><td><p>Unity Technologies / ironSource, United States and Israel</p></td><td><p>Ad mediation, delivery and measurement (LevelPlay, Unity Ads)</p></td><td><p>Advertising ID, device information, IP address, ad records</p></td></tr>
-          <tr><td><p>Google LLC - AdMob, United States</p></td><td><p>Ad delivery and measurement</p></td><td><p>Advertising ID, device information, IP address, ad records</p></td></tr>
+          <tr><td><p>Google LLC, Firebase (United States, Republic of Korea)</p></td><td><p>Running our server (processor)</p></td><td><p>Information on our server listed in section 1</p></td></tr>
+          <tr><td><p>Google LLC (United States)</p></td><td><p>Payments, Google Play Games, age information and update checks, ads (AdMob)</p></td><td><p>Purchase information, converted user ID, player ID, achievements and a copy of game progress, age information, app version, advertising ID, device information, IP address, ad records</p></td></tr>
+          <tr><td><p>Unity Technologies, ironSource (United States, Israel)</p></td><td><p>Ads (LevelPlay, Unity Ads), purchase feature and purchase statistics (Unity IAP)</p></td><td><p>Advertising ID, device information, IP address, ad records, purchase information, app version and install time, time spent in the app, random identifiers</p></td></tr>
         </tbody>
       </table>
-      <p>Provider policies: Google (policies.google.com/privacy; how Google uses information from partner sites: policies.google.com/technologies/partner-sites), Unity (unity.com/legal/game-player-and-app-user-privacy-policy).</p>
-      <p>Contacts of the recipients: Google LLC (1600 Amphitheatre Parkway, Mountain View, CA 94043, USA; for privacy questions, see the contact options in policies.google.com/privacy), Unity Technologies (including ironSource; data protection contact DPO@unity3d.com). Information is sent over the internet (encrypted) when the features above run.</p>
-      <p>If you live outside the Republic of Korea, your information is transferred to the Republic of Korea, where our server is, and to the countries in the table above. Their data protection systems: Republic of Korea: the Personal Information Protection Act and an independent supervisory authority (the Personal Information Protection Commission). United States: no general federal data protection law, but state laws and sector-specific laws. Israel: the Protection of Privacy Law and a supervisory authority. We have a data processing agreement with our processor (Google), and each provider protects information with security certifications (such as ISO/IEC 27001) and standard contractual clauses. If you live in Japan, you consent to these transfers by agreeing to this policy; if you do not, you can use the Service without an internet connection.</p>
+      <p>Retention for Firebase is as in section 2. For the others, retention and contacts are in their own policies: Google (policies.google.com/privacy), Unity (unity.com/legal/game-player-and-app-user-privacy-policy, DPO@unity3d.com).</p>
+      <p>If you do not want your information transferred abroad, you can play without an internet connection, but ad rewards, purchases and acorns you bought will not be available.</p>
+      <p>The Republic of Korea and Israel have personal information protection laws and supervisory authorities; the United States has state and sector-specific laws. Each provider protects information with security measures such as encryption. If you live in Japan, agreeing to this policy also means agreeing to these transfers.</p>
 
-      <h3>7. Children</h3>
-      <p>The Service is intended for users aged 14 and over, and we do not ask your age. Our server receives nothing that identifies you beyond the information listed in section 1, and we do not knowingly collect personal information from children under 14 (including children under 13 under the US Children's Online Privacy Protection Act (COPPA); if we learn of any, we delete it). If Google Play reports that you are a minor, the game asks the ad providers for child-directed treatment so that only non-personalized ads are served. In that case the game does not show the Google Play Games sign-in screen and uses achievements, cloud save and the paid acorn wallet link only if a Play Games profile is already signed in on the device.</p>
-
-      <h3>8. Your rights</h3>
+      <h3>4. Your rights</h3>
       <ol>
-        <li><p>You can erase game data on your device by uninstalling the app or clearing its data in the device settings.</p></li>
-        <li><p>You can erase this game's Google Play Games data (achievements, cloud save) by deleting the game's data in the Google Play Games app settings or deleting your Play Games profile. This data is not created if you do not sign in to Google Play Games.</p></li>
-        <li><p>You can ask us to delete the paid acorn wallet, spending records and Play Games link on our server by emailing the address below with the support number in the game settings or your store order number. Deleting the wallet also removes any remaining paid acorns and pass; purchase records the law requires us to keep remain for that period.</p></li>
-        <li><p>You can opt out of personalized ads by deleting or resetting your advertising ID in Android Settings &gt; Google &gt; Ads. Ads may still be shown.</p></li>
-        <li><p>For payments and refunds, you can contact Google Play under its refund policy or email us under the Terms of Service.</p></li>
-        <li><p>For any other request to access, correct or delete personal information, restrict processing or withdraw consent, email us at the address below. We reply within 10 days. A legal guardian can make a request in the same way.</p></li>
-        <li><p>Users in Japan may request notification of the purposes of use, disclosure (including records of provision to third parties), correction, addition or deletion, and suspension of use or of provision to third parties under the Act on the Protection of Personal Information; users in Taiwan may request inquiry and review, copies, supplementation or correction, cessation of collection, processing or use, and deletion under Article 3 of the Personal Data Protection Act; and users in the United States may exercise the rights to access, delete, correct and others given by the laws of their state, all by the same email. We do not discriminate against you for exercising your rights.</p></li>
-        <li><p>The Service is an app and does not receive web browser Do Not Track signals. You can opt out of ad tracking as described in item 4.</p></li>
-      </ol>
-      <p>How to delete your data is also explained on the data deletion page (novasolidgames.github.io/acornreststop/data-deletion_en.html).</p>
-
-      <h3>9. Security</h3>
-      <p>Our server holds only the information listed in section 1, with no real name or contact details. Apart from reading your own wallet, the app cannot read or write server data directly; only fixed server functions can change it, and the admin console is accessible only through our company account. Communication with our server, the ad providers, the store and Google Play Games uses encrypted connections, and inquiry emails are handled only in an access-restricted account.</p>
-
-      <h3>10. Privacy officer</h3>
-      <p>Officer: 진용훈 (JIN YONGHUN), Representative, novasolidgames@gmail.com</p>
-      <p>Controller: NovaSolidGames, business registration number 395-30-02257, B-dong 1601-ho, 606 Seobusaet-gil, Geumcheon-gu, Seoul, Republic of Korea</p>
-
-      <h3>11. Where to seek help</h3>
-      <p>For advice or remedies about privacy, you may contact the following.</p>
-      <ol>
-        <li><p>Republic of Korea: Personal Information Dispute Mediation Committee, 1833-6972, www.kopico.go.kr / Personal Information Infringement Report Center, 118, privacy.kisa.or.kr / Supreme Prosecutors' Office Cyber Investigation Division, 1301, www.spo.go.kr / Korean National Police Agency Cyber Bureau, 182, ecrm.police.go.kr</p></li>
-        <li><p>Japan: Personal Information Protection Commission, consultation line 03-6457-9849, www.ppc.go.jp</p></li>
-        <li><p>Taiwan: Consumer Protection Committee, Executive Yuan, consumer hotline 1950, www.cpc.ey.gov.tw</p></li>
-        <li><p>United States: Federal Trade Commission, reportfraud.ftc.gov / California Attorney General, oag.ca.gov/privacy</p></li>
+        <li><p>You can ask by email (novasolidgames@gmail.com) to access, correct, delete or stop the processing of your personal information, and we will reply within 10 days. Your representative can also ask. Please include the support number shown in the game settings or an order number.</p></li>
+        <li><p>Deletion also removes your remaining paid acorns and period passes. See the data deletion page (novasolidgames.github.io/acornreststop/data-deletion_en.html) for how to ask.</p></li>
+        <li><p>You can opt out of personalized ads by deleting your advertising ID in Android Settings &gt; Google &gt; Ads.</p></li>
+        <li><p>You can use the same email to exercise any rights given by the law of your country.</p></li>
       </ol>
 
-      <h3>12. Where the Service is offered</h3>
-      <p>The Service is offered in the Republic of Korea, the United States, Japan and Taiwan. We do not sell any user's personal information.</p>
+      <h3>5. Children</h3>
+      <p>The game is for users aged 14 and over. If we learn that we have received personal information of a child under 14, we delete it.</p>
 
-      <h3>13. Changes</h3>
-      <p>If we change this policy, we post the change on the game page (novasolidgames.github.io/acornreststop) at least 7 days before it takes effect and note it in the store update notes of the app update that includes it. Important changes, such as a change in the information processed or its purpose, are announced 30 days in advance. This policy is published in Korean, English, Japanese and Traditional Chinese with the same content.</p>
+      <h3>6. Security and contact</h3>
+      <ol>
+        <li><p>We encrypt communications and limit who can access the server.</p></li>
+        <li><p>Privacy officer: 진용훈 (JIN YONGHUN), Representative, novasolidgames@gmail.com</p></li>
+        <li><p>Privacy complaints in Korea: Personal Information Infringement Report Center 118, Personal Information Dispute Mediation Committee 1833-6972</p></li>
+      </ol>
 
-      <h3>14. Effective date</h3>
-      <p>This Privacy Policy takes effect on December 23, 2026.</p>
+      <h3>7. Changes and effective date</h3>
+      <p>If we change this policy, we will post the change in the game or on the game page (novasolidgames.github.io/acornreststop) before it takes effect. This policy is effective from December 25, 2026.</p>
     </div>
     <footer></footer>
   </body>
