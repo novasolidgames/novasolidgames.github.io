@@ -27,7 +27,10 @@ a:focus-visible { outline: 2px solid #ff7ac6; outline-offset: 4px; }
   justify-items: center;
   text-align: center;
   padding: clamp(3.25rem, 8vw, 7rem) 1.25rem;
-  background: #1c1038 url('assets/menu-background.png') center / cover no-repeat;
+  /* 글 뒤만 어둡게: 배경 가운데의 타워가 소개 글과 겹친다 */
+  background:
+    radial-gradient(ellipse 62% 46% at 50% 68%, #0d0620e0 0%, #0d0620c4 45%, #0d062000 100%),
+    #1c1038 url('assets/menu-background.png') center / cover no-repeat;
   border: 1px solid #4a2d7a;
   border-radius: .8rem;
 }
