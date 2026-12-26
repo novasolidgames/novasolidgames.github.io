@@ -35,7 +35,7 @@ a:focus-visible { outline: 2px solid #ff7ac6; outline-offset: 4px; }
   border-radius: .8rem;
 }
 
-h1 { margin: 0; width: min(100%, 48rem); }
+h1 { margin: 0; width: min(100%, 40rem); } /* 도트 로고 320칸의 두 배 = 640px. 이 폭이어야 도트가 고르다 */
 .logo { display: block; width: 100%; height: auto; }
 .genre { color: #ff8fd0; font-weight: 700; margin: 1.2rem 0 .4rem; }
 .intro { font-size: clamp(1.15rem, 3vw, 1.65rem); max-width: 34rem; margin: 0; text-wrap: balance; }
