@@ -10,7 +10,7 @@
     <meta property="og:description" content="Quick mini-games for up to 4 players on one phone. No internet needed." />
     <meta property="og:image" content="https://novasolidgames.github.io/miniringle/assets/feature.png" />
     <style>
-      :root { color-scheme: light; --bg: #f7efe1; --card: #fffaf1; --ink: #3a2f28; --muted: #7a6a5c; --line: #e3d3b8; --accent: #e5484d; --navy: #2b2350; }
+      :root { color-scheme: light; --bg: #f7efe1; --card: #fffaf1; --ink: #3a2f28; --muted: #7a6a5c; --line: #e3d3b8; --accent: #e5484d; --wood: #6b4540; }
       * { box-sizing: border-box; }
       body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans KR", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
       html[data-lang="ko"] body [lang="en"], html[data-lang="en"] body [lang="ko"] { display: none !important; }
@@ -19,277 +19,35 @@
       .topbar a.home { color: var(--muted); text-decoration: none; font-size: 14px; }
       .lang { display: flex; gap: 4px; }
       .lang select { font: inherit; font-size: 13px; padding: 4px 10px; border: 1px solid var(--line); background: transparent; color: var(--ink); border-radius: 999px; cursor: pointer; max-width: 46vw; }
-      .stage { position: relative; margin: 8px 0 24px; border-radius: 24px; overflow: hidden; background: linear-gradient(#5fb8ff, #d6f1ff); border: 1px solid var(--line); padding: 0 16px 28px; text-align: center; }
-      .stage::before, .stage::after { content: ""; position: absolute; left: 0; right: 0; height: 18px; background: #22325a; }
-      .stage::before { top: 0; }
-      .stage::after { bottom: 0; }
-      .stage > * { position: relative; z-index: 1; }
-      .stage > .scene { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; display: none; }
-      .perch { display: none; width: 150px; height: auto; margin: -14px auto 0; }
-      /* 링글 점프: 맑은 하늘 + 구름 발판(진한 테두리) · 숫자 구름 · 별, 링글이 구름 위에서 통통 튄다 */
-      .stage[data-theme="jump"]::before, .stage[data-theme="jump"]::after { display: none; }
-      .stage[data-theme="jump"] .scene-jump, .stage[data-theme="jump"] .perch { display: block; }
+      /* 무대: 게임마다 손그림 한 장(assets/score/<theme>.webp, 스크립트가 고른다). 그림의 땅 높이가 링글 발(아래 여백)에 맞춰져 있어 아래를 기준으로 채운다. */
+      .stage { position: relative; margin: 8px 0 24px; border-radius: 24px; overflow: hidden; background: #cfe6e8 50% 100% / cover no-repeat; border: 1px solid var(--line); padding: 0 16px clamp(22px, 5.3vw, 32px); text-align: center; }
+      .stage[data-theme="balance"] { padding-bottom: clamp(44px, 10.6vw, 64px); }
+      .stage > * { position: relative; }
+      .sign { position: relative; display: inline-block; width: min(100%, 420px); margin-top: -8px; animation: swing 3.2s ease-in-out infinite; transform-origin: 50% 0; }
+      .sign[hidden] { display: none; }
+      .sign img { display: block; width: 100%; height: auto; }
+      .sign .text { position: absolute; left: 9%; right: 9%; top: 33%; bottom: 12%; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+      .game { max-width: 100%; font-size: clamp(15px, 4vw, 19px); color: #8a6a5c; font-weight: 600; white-space: nowrap; }
+      .score { font-size: clamp(38px, 12vw, 64px); font-weight: 800; color: var(--wood); line-height: 1.05; letter-spacing: 0.01em; max-width: 100%; white-space: nowrap; }
+      .ringle { width: 72px; height: 72px; margin: 34px auto 0; display: block; transform-origin: 50% 100%; animation: bob 1.6s ease-in-out infinite; }
+      @keyframes swing { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.6deg); } }
+      @keyframes bob { 0%, 100% { transform: translateY(0) scale(1.04, 0.96); } 50% { transform: translateY(-10px); } }
+      /* 링글 점프: 구름 위에서 통통 튄다 */
       .stage[data-theme="jump"] .ringle { animation: hop 0.9s infinite; }
       @keyframes hop {
         0% { transform: translateY(0) scale(1.12, 0.88); animation-timing-function: ease-out; }
         12% { transform: translateY(-4px) scale(1, 1); animation-timing-function: ease-out; }
-        50% { transform: translateY(-46px); animation-timing-function: ease-in; }
+        50% { transform: translateY(-40px); animation-timing-function: ease-in; }
         100% { transform: translateY(0) scale(1.12, 0.88); }
       }
-      .sign { position: relative; display: inline-block; width: min(100%, 420px); margin-top: 18px; animation: swing 3.2s ease-in-out infinite; transform-origin: 50% 0; }
-      .sign svg { display: block; width: 100%; height: auto; }
-      .sign .text { position: absolute; left: 0; right: 0; top: 30%; bottom: 8%; display: flex; flex-direction: column; justify-content: center; align-items: center; }
-      .game { font-size: clamp(15px, 4vw, 19px); color: var(--muted); font-weight: 600; }
-      .score { font-size: clamp(40px, 13vw, 68px); font-weight: 800; color: var(--navy); line-height: 1.05; letter-spacing: 0.01em; word-break: break-all; }
-      .ringle { width: 72px; height: 72px; margin: 18px auto 0; display: block; animation: bob 1.6s ease-in-out infinite; }
-      @keyframes swing { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.6deg); } }
-      @keyframes bob { 0%, 100% { transform: translateY(-6px); } 50% { transform: translateY(6px); } }
-      /* 링글 순발력: 벽 없이 밝은 판 + 초록 신호 고리 */
-      .stage[data-theme="reflex"] { background: radial-gradient(circle at 50% 78%, #8fe3a8 0 70px, #30a46c 70px 84px, #e9f7ee 84px); }
-      .stage[data-theme="reflex"]::before, .stage[data-theme="reflex"]::after { display: none; }
-      /* 링글 기억력: 옅은 판 + 맨 아래 작은 링글 넷(테두리만 셋 · 색이 찬 하나 - 게임에서 빛나는 링글). 시상대가 있으면 판만 */
-      .stage[data-theme="memory"] {
-        padding-bottom: 76px;
-        background:
-          radial-gradient(circle at calc(50% - 99px) calc(100% - 38px), transparent 0 17px, #e5484d 17px 21px, transparent 21px),
-          radial-gradient(circle at calc(50% - 33px) calc(100% - 38px), #3e8ef7 0 21px, transparent 21px),
-          radial-gradient(circle at calc(50% + 33px) calc(100% - 38px), transparent 0 17px, #30a46c 17px 21px, transparent 21px),
-          radial-gradient(circle at calc(50% + 99px) calc(100% - 38px), transparent 0 17px, #f5b400 17px 21px, transparent 21px),
-          #fff8ec;
-      }
-      .stage[data-theme="memory"].has-podium { padding-bottom: 28px; background: #fff8ec; }
-      .stage[data-theme="memory"]::before, .stage[data-theme="memory"]::after { display: none; }
-      /* 링글 짝 맞추기: 옅은 판 + 맨 아래 도형 넷(원 · 네모가 번갈아). 시상대가 있으면 판만 */
-      .stage[data-theme="match"] {
-        padding-bottom: 76px;
-        background:
-          radial-gradient(circle at calc(50% - 99px) calc(100% - 38px), #e5484d 0 20px, transparent 21px),
-          linear-gradient(#3e8ef7, #3e8ef7) calc(50% - 33px) calc(100% - 19px) / 38px 38px no-repeat,
-          radial-gradient(circle at calc(50% + 33px) calc(100% - 38px), #30a46c 0 20px, transparent 21px),
-          linear-gradient(#f5b400, #f5b400) calc(50% + 99px) calc(100% - 19px) / 38px 38px no-repeat,
-          #fff8ec;
-      }
-      .stage[data-theme="match"].has-podium { padding-bottom: 28px; background: #fff8ec; }
-      .stage[data-theme="match"]::before, .stage[data-theme="match"]::after { display: none; }
-      /* 링글 벽타기: 하늘 + 가운데 옅은 통로와 좌우 갈색 벽 - 링글이 벽 사이를 오른다 */
-      .stage[data-theme="climb"] { background: linear-gradient(90deg, #bfe3ff 0 14%, #8a6a50 14% 18%, #eaf5ff 18% 82%, #8a6a50 82% 86%, #bfe3ff 86%); }
-      .stage[data-theme="climb"]::before, .stage[data-theme="climb"]::after { display: none; }
-      /* 링글 내려가기: 바위 사이 옅은 통로 + 위쪽 천장 띠 - 링글이 통로를 내려간다 */
-      .stage[data-theme="descend"] { background: linear-gradient(90deg, #8a6a50 0 14%, #eaf5ff 14% 86%, #8a6a50 86%); }
-      .stage[data-theme="descend"]::before { background: #3a2e2a; }
-      .stage[data-theme="descend"]::after { display: none; }
-      /* 링글 슈팅: 위는 짙고 아래로 밝아지는 하늘 - 링글이 하늘의 세모 무리를 쏜다 */
-      .stage[data-theme="shoot"] { background: linear-gradient(#5fb8ff, #d6f1ff); }
-      .stage[data-theme="shoot"]::before, .stage[data-theme="shoot"]::after { display: none; }
-      .stage[data-theme="orbit"] { background: radial-gradient(circle at 50% 50%, #ffd45c 0 34px, #e8ecff 34px 70px, #9aa5d8 70px 73px, #e8ecff 73px 112px, #9aa5d8 112px 115px, #e8ecff 115px); }
-      .stage[data-theme="orbit"]::before, .stage[data-theme="orbit"]::after { display: none; }
-      /* 링글 줄넘기: 하늘 + 아래쪽 땅, 링글 위로 줄이 둥글게 돈다 */
-      .stage[data-theme="rope"] { background: radial-gradient(ellipse 46% 40% at 50% 64%, transparent 0 96%, #ffffff 96% 100%, transparent 100%), linear-gradient(#8fd3ff 0 74%, #7bc86c 74%); }
-      .stage[data-theme="rope"]::before, .stage[data-theme="rope"]::after { display: none; }
-      .stage[data-theme="swing"] { background: linear-gradient(90deg, #6e5a8a 0 38%, transparent 38% 52%, #6e5a8a 52%) top / 100% 22% no-repeat, linear-gradient(115deg, transparent 0 49%, #3a2e2a 49% 51%, transparent 51%) 30% 22% / 30% 40% no-repeat, linear-gradient(#8fd3ff 0 88%, #3b2f4a 88%); }
-      .stage[data-theme="swing"]::before, .stage[data-theme="swing"]::after { display: none; }
-      .stage[data-theme="disc"] { background: radial-gradient(circle at 30% 70%, #6e5a8a 0 11%, #ffd34a 11% 15%, transparent 15%), radial-gradient(circle at 62% 42%, #6e5a8a 0 10%, #ffd34a 10% 14%, transparent 14%), radial-gradient(circle at 44% 14%, #6e5a8a 0 8%, #ffd34a 8% 12%, transparent 12%), #8fd3ff; }
-      .stage[data-theme="disc"]::before, .stage[data-theme="disc"]::after { display: none; }
-      .stage[data-theme="stairs"] { background: linear-gradient(#86db5e 0 34%, #b9825a 34%) 50% 22% / 14% 24% no-repeat, linear-gradient(#86db5e 0 34%, #b9825a 34%) 38% 50% / 14% 24% no-repeat, linear-gradient(#86db5e 0 34%, #b9825a 34%) 62% 50% / 14% 24% no-repeat, linear-gradient(#86db5e 0 34%, #b9825a 34%) 26% 78% / 14% 24% no-repeat, linear-gradient(#86db5e 0 34%, #b9825a 34%) 50% 78% / 14% 24% no-repeat, linear-gradient(#86db5e 0 34%, #b9825a 34%) 74% 78% / 14% 24% no-repeat, #9edbff; }
-      .stage[data-theme="stairs"]::before, .stage[data-theme="stairs"]::after { display: none; }
-      .stage[data-theme="ski"] { background: linear-gradient(#5b5470, #5b5470) 30% 30% / 1.2% 16% no-repeat, linear-gradient(#5b5470, #5b5470) 62% 30% / 1.2% 16% no-repeat, linear-gradient(#5b5470, #5b5470) 40% 72% / 1.2% 16% no-repeat, linear-gradient(#5b5470, #5b5470) 72% 72% / 1.2% 16% no-repeat, linear-gradient(90deg, #ff8a3d, #ff8a3d) 4% 0 / 1% 100% no-repeat, linear-gradient(90deg, #ff8a3d, #ff8a3d) 96% 0 / 1% 100% no-repeat, #f4faff; }
-      .stage[data-theme="ski"]::before, .stage[data-theme="ski"]::after { display: none; }
-      /* 링글 기차: 두 색 바둑판 네모 판 */
-      .stage[data-theme="train"] { background: repeating-conic-gradient(#e9f7d9 0 25%, #d3edbe 0 50%) 50% 50% / 16% 16%, #9edbff; }
-      .stage[data-theme="train"]::before, .stage[data-theme="train"]::after { display: none; }
-      /* 링글 러너: 하늘 + 아래쪽 흙 땅(풀 줄) · 구덩이 하나 · 땅 위 빨간 세모 둘 · 노란 코인 줄 */
-      .stage[data-theme="runner"] { background: linear-gradient(to top left, #e5484d 50%, transparent 50%) 58% 73.2% / 3.2% 12% no-repeat, linear-gradient(to top right, #e5484d 50%, transparent 50%) 61.3% 73.2% / 3.2% 12% no-repeat, linear-gradient(to top left, #e5484d 50%, transparent 50%) 66% 73.2% / 3.2% 12% no-repeat, linear-gradient(to top right, #e5484d 50%, transparent 50%) 69.3% 73.2% / 3.2% 12% no-repeat, radial-gradient(circle, #ffc83a 0 7px, transparent 8px) 0 64% / 44px 20px repeat-x, linear-gradient(#3b2a3f, #3b2a3f) 36% 100% / 10% 22% no-repeat, linear-gradient(#5bc46a, #5bc46a) 0 78% / 100% 2% no-repeat, linear-gradient(#b07a55, #b07a55) bottom / 100% 22% no-repeat, #9ed8ff; }
-      .stage[data-theme="runner"]::before, .stage[data-theme="runner"]::after { display: none; }
-      /* 링글 벽돌깨기: 하늘 + 위쪽 색 벽돌 줄 · 가운데 공 · 아래 받침 링글 */
-      .stage[data-theme="brick"] { background: linear-gradient(#ff7a7a, #ff7a7a) 12% 14% / 76% 7% no-repeat, linear-gradient(#ffa65c, #ffa65c) 12% 24% / 76% 7% no-repeat, linear-gradient(#ffd452, #ffd452) 12% 34% / 76% 7% no-repeat, linear-gradient(#7ed957, #7ed957) 12% 44% / 76% 7% no-repeat, radial-gradient(circle, #d4524d 0 7px, transparent 8px) 62% 66% / 20px 20px no-repeat, radial-gradient(circle, #e5554a 0 22px, transparent 23px) 46% 91% / 48px 48px no-repeat, linear-gradient(#d6efff, #a9dbff); }
-      .stage[data-theme="brick"]::before, .stage[data-theme="brick"]::after { display: none; }
-      /* 링글 로켓: 하늘 + 빨간 링글 · 머리 위 게이지 호(노랑 · 초록) · 옆 코인 줄 */
-      .stage[data-theme="rocket"] { background: radial-gradient(circle at 50% 72%, #e4574c 0 6.5%, transparent 7%), radial-gradient(circle at 50% 72%, transparent 0 17%, #ffd23f 17% 19.5%, transparent 20%), radial-gradient(circle at 50% 72%, transparent 0 17%, #3fd36b 17% 19.5%, transparent 20%) 50% 0 / 14% 30% no-repeat, radial-gradient(circle, #ffc83a 0 45%, transparent 50%) 76% 30% / 4% 4% no-repeat, radial-gradient(circle, #ffc83a 0 45%, transparent 50%) 76% 40% / 4% 4% no-repeat, radial-gradient(circle, #ffc83a 0 45%, transparent 50%) 76% 50% / 4% 4% no-repeat, linear-gradient(#6ec3ff, #ddf3ff); }
-      .stage[data-theme="rocket"]::before, .stage[data-theme="rocket"]::after { display: none; }
-      .stage[data-theme="dig"] { background: radial-gradient(circle at 50% 47%, #e4574c 0 6.5%, transparent 7%), radial-gradient(circle, #ffc83a 0 45%, transparent 50%) 66% 50% / 4% 4% no-repeat, radial-gradient(circle, #ffc83a 0 45%, transparent 50%) 74% 50% / 4% 4% no-repeat, radial-gradient(circle, #ffc83a 0 45%, transparent 50%) 82% 50% / 4% 4% no-repeat, linear-gradient(transparent 28%, #c98a55 28% 32%, transparent 32%), linear-gradient(transparent 58%, #c98a55 58% 62%, transparent 62%), linear-gradient(transparent 88%, #c98a55 88% 92%, transparent 92%), linear-gradient(#5e3d28, #3e2819); }
-      .stage[data-theme="dig"]::before, .stage[data-theme="dig"]::after { display: none; }
-      /* 링글 엘리베이터: 하늘 + 세로 막대 셋 · 오렌지 발판들 · 빨간 링글 · 공중 코인 줄 */
-      .stage[data-theme="elevator"] { background: radial-gradient(circle at 36% 56%, #e4574c 0 6.5%, transparent 7%), radial-gradient(circle, #ffc83a 0 45%, transparent 50%) 54% 36% / 4% 4% no-repeat, radial-gradient(circle, #ffc83a 0 45%, transparent 50%) 60% 34% / 4% 4% no-repeat, radial-gradient(circle, #ffc83a 0 45%, transparent 50%) 66% 36% / 4% 4% no-repeat, linear-gradient(#ff8a5c, #ff8a5c) 28% 66% / 16% 4% no-repeat, linear-gradient(#ff8a5c, #ff8a5c) 56% 46% / 16% 4% no-repeat, linear-gradient(#ff8a5c, #ff8a5c) 84% 70% / 16% 4% no-repeat, linear-gradient(#4a5a7a, #4a5a7a) 36% 0 / 2% 100% no-repeat, linear-gradient(#4a5a7a, #4a5a7a) 64% 0 / 2% 100% no-repeat, linear-gradient(#4a5a7a, #4a5a7a) 92% 0 / 2% 100% no-repeat, linear-gradient(#e3f6ff, #7ec8ff); }
-      .stage[data-theme="elevator"]::before, .stage[data-theme="elevator"]::after { display: none; }
-      .stage[data-theme="stones"] { background: radial-gradient(circle at 40% 56%, #e4574c 0 6.5%, transparent 7%), radial-gradient(circle, #ffc83a 0 45%, transparent 50%) 56% 40% / 4% 4% no-repeat, radial-gradient(circle, #ffc83a 0 45%, transparent 50%) 62% 37% / 4% 4% no-repeat, radial-gradient(circle, #ffc83a 0 45%, transparent 50%) 68% 40% / 4% 4% no-repeat, linear-gradient(#eadfc6, #eadfc6) 32% 63% / 12% 4% no-repeat, linear-gradient(#eadfc6, #eadfc6) 46% 63% / 12% 4% no-repeat, linear-gradient(#eadfc6, #eadfc6) 74% 63% / 12% 4% no-repeat, linear-gradient(#eadfc6, #eadfc6) 88% 63% / 12% 4% no-repeat, linear-gradient(#3fa2d8, #3fa2d8) 0 100% / 100% 36% no-repeat, linear-gradient(#e3f6ff, #7ec8ff); }
-      .stage[data-theme="stones"]::before, .stage[data-theme="stones"]::after { display: none; }
-      /* 링글 균형 잡기: 하늘 + 풀밭 · 받침대 · 시소 판 · 가운데 칸 · 빨간 링글 */
-      .stage[data-theme="balance"] { background: radial-gradient(circle at 50% 54%, #e4574c 0 6.5%, transparent 7%), linear-gradient(#f2d77a, #f2d77a) 50% 63% / 20% 2.5% no-repeat, linear-gradient(#c98f5a, #c98f5a) 50% 62% / 66% 4% no-repeat, linear-gradient(#a47a58, #a47a58) 50% 100% / 4% 34% no-repeat, linear-gradient(#7bc96b, #7bc96b) 0 100% / 100% 20% no-repeat, linear-gradient(#7ec8ff, #e3f6ff); }
-      .stage[data-theme="balance"]::before, .stage[data-theme="balance"]::after { display: none; }
-      /* 링글 활쏘기: 하늘 + 아래 구름 바다 · 빨간 점선(넘으면 지는 선) · 왼쪽 링글 · 오른쪽 풍선 셋과 코인 */
-      .stage[data-theme="archery"] { background: radial-gradient(circle at 16% 52%, #e4574c 0 6.5%, transparent 7%), radial-gradient(ellipse at 66% 34%, #ff7a9a 0 5.5%, transparent 6%), radial-gradient(ellipse at 78% 48%, #7fd0ff 0 5.5%, transparent 6%), radial-gradient(ellipse at 88% 30%, #ffb547 0 5.5%, transparent 6%), radial-gradient(circle at 72% 66%, #ffd34a 0 3%, #b8860b 3.2% 3.8%, transparent 4%), repeating-linear-gradient(to bottom, #ff5d5d 0 4%, transparent 4% 8%) 30% 0 / 0.7% 100% no-repeat, radial-gradient(ellipse at 50% 100%, #ffffff 0 30%, transparent 31%) 0 100% / 25% 22% repeat-x, linear-gradient(#7ec8ff, #e3f6ff); }
-      .stage[data-theme="archery"]::before, .stage[data-theme="archery"]::after { display: none; }
-      /* 링글 모양 바꾸기: 하늘 + 풀밭 · 빨간 원 링글 · 네모 구멍 벽 · 원 구멍 벽 */
-      .stage[data-theme="shape"] { background: radial-gradient(circle at 24% 66%, #e4574c 0 5.5%, transparent 6%), linear-gradient(#5f5a6e, #5f5a6e) 62.9% 65.9% / 7% 12% no-repeat, linear-gradient(#f2c66a, #f2c66a) 63.6% 62.9% / 12% 30% no-repeat, radial-gradient(circle at 86% 64%, #5f5a6e 0 3.5%, transparent 3.8%), linear-gradient(#f2c66a, #f2c66a) 90% 63.9% / 10% 28% no-repeat, linear-gradient(#6cc36a, #6cc36a) 0 100% / 100% 26% no-repeat, linear-gradient(#7ec8ff, #e3f6ff); }
-      .stage[data-theme="shape"]::before, .stage[data-theme="shape"]::after { display: none; }
-      /* 링글 카드 뒤집기: 옅은 판 + 맨 아래 카드 넷(덮인 빨강 카드 - 흰 동그라미 · 뒤집힌 흰 카드가 번갈아). 시상대가 있으면 판만 */
-      .stage[data-theme="flip"] {
-        padding-bottom: 80px;
-        background:
-          radial-gradient(circle at calc(50% - 99px) calc(100% - 40px), #fde8e6 0 8px, transparent 9px),
-          linear-gradient(#e5484d, #e5484d) calc(50% - 99px) calc(100% - 18px) / 40px 44px no-repeat,
-          linear-gradient(#fffdf8, #fffdf8) calc(50% - 33px) calc(100% - 21px) / 34px 38px no-repeat,
-          linear-gradient(#3a2f28, #3a2f28) calc(50% - 33px) calc(100% - 18px) / 40px 44px no-repeat,
-          radial-gradient(circle at calc(50% + 33px) calc(100% - 40px), #fde8e6 0 8px, transparent 9px),
-          linear-gradient(#e5484d, #e5484d) calc(50% + 33px) calc(100% - 18px) / 40px 44px no-repeat,
-          linear-gradient(#fffdf8, #fffdf8) calc(50% + 99px) calc(100% - 21px) / 34px 38px no-repeat,
-          linear-gradient(#3a2f28, #3a2f28) calc(50% + 99px) calc(100% - 18px) / 40px 44px no-repeat,
-          #fff8ec;
-      }
-      .stage[data-theme="flip"].has-podium { padding-bottom: 28px; background: #fff8ec; }
-      .stage[data-theme="flip"]::before, .stage[data-theme="flip"]::after { display: none; }
-      /* 링글 분류하기: 옅은 판 + 맨 아래 회색 벨트(초록 원) · 양옆 흰 바구니(초록 원 · 빨강 원). 시상대가 있으면 판만 */
-      .stage[data-theme="sort"] {
-        padding-bottom: 80px;
-        background:
-          radial-gradient(circle, #33a66b 0 11px, transparent 12px) calc(50% - 90px) calc(100% - 22px) / 28px 28px no-repeat,
-          linear-gradient(#fff, #fff) calc(50% - 90px) calc(100% - 16px) / 40px 40px no-repeat,
-          linear-gradient(#3a2f28, #3a2f28) calc(50% - 90px) calc(100% - 13px) / 46px 46px no-repeat,
-          radial-gradient(circle, #e5484d 0 11px, transparent 12px) calc(50% + 90px) calc(100% - 22px) / 28px 28px no-repeat,
-          linear-gradient(#fff, #fff) calc(50% + 90px) calc(100% - 16px) / 40px 40px no-repeat,
-          linear-gradient(#3a2f28, #3a2f28) calc(50% + 90px) calc(100% - 13px) / 46px 46px no-repeat,
-          radial-gradient(circle, #33a66b 0 12px, transparent 13px) 50% calc(100% - 22px) / 30px 30px no-repeat,
-          linear-gradient(#c9d3dd, #c9d3dd) 50% 100% / 44px 64px no-repeat,
-          #fbeaea;
-      }
-      .stage[data-theme="sort"].has-podium { padding-bottom: 28px; background: #fbeaea; }
-      .stage[data-theme="sort"]::before, .stage[data-theme="sort"]::after { display: none; }
-      /* 링글 두더지: 옅은 판 + 맨 아래 풀밭에 구멍 셋(링글 하나가 나온다). 시상대가 있으면 판만 */
-      .stage[data-theme="mole"] {
-        padding-bottom: 80px;
-        background:
-          radial-gradient(circle, #e5484d 0 17px, transparent 18px) 50% calc(100% - 34px) / 36px 36px no-repeat,
-          radial-gradient(ellipse, #3a2f28 0 14px, transparent 15px) calc(50% - 90px) calc(100% - 18px) / 56px 22px no-repeat,
-          radial-gradient(ellipse, #3a2f28 0 14px, transparent 15px) 50% calc(100% - 18px) / 56px 22px no-repeat,
-          radial-gradient(ellipse, #3a2f28 0 14px, transparent 15px) calc(50% + 90px) calc(100% - 18px) / 56px 22px no-repeat,
-          linear-gradient(#9ccb6b, #9ccb6b) 50% 100% / 100% 52px no-repeat,
-          #eaf4e2;
-      }
-      .stage[data-theme="mole"].has-podium { padding-bottom: 28px; background: #eaf4e2; }
-      .stage[data-theme="mole"]::before, .stage[data-theme="mole"]::after { display: none; }
-      /* 링글 땅따먹기: 두 빛깔 바둑판 + 맨 아래 칠한 칸 줄과 그 끝의 빨간 링글. 시상대가 있으면 바둑판만 */
-      .stage[data-theme="paint"] {
-        padding-bottom: 80px;
-        background:
-          radial-gradient(circle, #e5484d 0 17px, #2b2350 18px 20px, transparent 21px) calc(50% + 60px) calc(100% - 22px) / 44px 44px no-repeat,
-          linear-gradient(#ec7d76, #ec7d76) calc(50% - 40px) calc(100% - 24px) / 160px 40px no-repeat,
-          repeating-conic-gradient(#f4f1e6 0 25%, #e8e3d2 0 50%) 0 0 / 80px 80px,
-          #f4f1e6;
-      }
-      .stage[data-theme="paint"].has-podium { padding-bottom: 28px; background: repeating-conic-gradient(#f4f1e6 0 25%, #e8e3d2 0 50%) 0 0 / 80px 80px, #f4f1e6; }
-      .stage[data-theme="paint"]::before, .stage[data-theme="paint"]::after { display: none; }
-      /* 링글 피하기: 하늘 + 맨 아래 초록 바닥 줄, 떨어지는 빨간 세모와 바닥 위 빨간 링글. 시상대가 있으면 하늘만 */
-      .stage[data-theme="dodge"] {
-        padding-bottom: 80px;
-        background:
-          radial-gradient(circle, #e5484d 0 17px, #2b2350 18px 20px, transparent 21px) calc(50% - 30px) calc(100% - 32px) / 44px 44px no-repeat,
-          conic-gradient(from 150deg at 50% 100%, #e85a5a 0 60deg, transparent 0) calc(50% + 50px) calc(100% - 96px) / 30px 26px no-repeat,
-          linear-gradient(#8fd16a, #8fd16a) 0 100% / 100% 22px no-repeat,
-          linear-gradient(#a8deff, #d8f0ff);
-      }
-      .stage[data-theme="dodge"].has-podium { padding-bottom: 28px; background: linear-gradient(#a8deff, #d8f0ff); }
-      .stage[data-theme="dodge"]::before, .stage[data-theme="dodge"]::after { display: none; }
-      /* 링글 밀어내기: 하늘 + 가운데 둥근 무대(갈색 테두리), 무대 위 빨간 링글과 밀려 나가는 빨간 세모. 시상대가 있으면 하늘만 */
-      .stage[data-theme="push"] {
-        background:
-          radial-gradient(circle, #e5484d 0 17px, #2b2350 18px 20px, transparent 21px) calc(50% - 20px) 50% / 44px 44px no-repeat,
-          conic-gradient(from 150deg at 50% 100%, #e85a5a 0 60deg, transparent 0) calc(50% + 120px) calc(50% - 10px) / 30px 26px no-repeat,
-          radial-gradient(circle, #f4e3b5 0 104px, #b98a4e 105px 112px, transparent 113px) 50% 50% / 230px 230px no-repeat,
-          linear-gradient(#a8deff, #d8f0ff);
-      }
-      .stage[data-theme="push"].has-podium { background: linear-gradient(#a8deff, #d8f0ff); }
-      .stage[data-theme="push"]::before, .stage[data-theme="push"]::after { display: none; }
-      /* 링글 보트: 양쪽 풀밭 사이 모래 강가와 파란 강, 강 위 파란 부표 둘과 빨간 세모, 맨 아래 분홍 보트에 탄 빨간 링글. 시상대가 있으면 강만 */
-      .stage[data-theme="boat"] {
-        padding-bottom: 80px;
-        background:
-          radial-gradient(circle, #e5484d 0 13px, #2b2350 14px 16px, transparent 17px) 50% calc(100% - 26px) / 34px 34px no-repeat,
-          linear-gradient(#f4b6b6, #f4b6b6) 50% calc(100% - 14px) / 30px 58px no-repeat,
-          conic-gradient(from 150deg at 50% 100%, #e85a5a 0 60deg, transparent 0) calc(50% + 46px) calc(100% - 120px) / 30px 26px no-repeat,
-          radial-gradient(circle, #4fa8ff 0 7px, #2b2350 8px 9px, transparent 10px) calc(50% - 44px) calc(100% - 170px) / 20px 20px no-repeat,
-          radial-gradient(circle, #4fa8ff 0 7px, #2b2350 8px 9px, transparent 10px) calc(50% + 44px) calc(100% - 170px) / 20px 20px no-repeat,
-          linear-gradient(to right, #7ccb5b 0 28%, #f2dfa0 28% 31%, #4fb6e8 31% 69%, #f2dfa0 69% 72%, #7ccb5b 72%);
-      }
-      .stage[data-theme="boat"].has-podium { padding-bottom: 28px; background: linear-gradient(to right, #7ccb5b 0 28%, #f2dfa0 28% 31%, #4fb6e8 31% 69%, #f2dfa0 69% 72%, #7ccb5b 72%); }
-      .stage[data-theme="boat"]::before, .stage[data-theme="boat"]::after { display: none; }
-      /* 링글 계단 오르기: 하늘 위 오른쪽 위로 이어지는 계단 넷(맨 위 계단 위에 페이지의 빨간 링글이 선다). 시상대가 있으면 하늘만 */
-      .stage[data-theme="upstairs"] {
-        padding-bottom: 80px;
-        background:
-          linear-gradient(#e8a75c, #e8a75c) calc(50% + 8px) calc(100% - 84px) / 52px 14px no-repeat,
-          linear-gradient(#e8a75c, #e8a75c) calc(50% - 24px) calc(100% - 68px) / 52px 14px no-repeat,
-          linear-gradient(#e8a75c, #e8a75c) calc(50% - 56px) calc(100% - 52px) / 52px 14px no-repeat,
-          linear-gradient(#e8a75c, #e8a75c) calc(50% - 88px) calc(100% - 36px) / 52px 14px no-repeat,
-          linear-gradient(#7ec8f2, #c9e9fb);
-      }
-      .stage[data-theme="upstairs"].has-podium { padding-bottom: 28px; background: linear-gradient(#7ec8f2, #c9e9fb); }
-      .stage[data-theme="upstairs"]::before, .stage[data-theme="upstairs"]::after { display: none; }
-      /* 링글 무궁화: 풀밭 위 위로 좁아지는 모래 길(세 칸)과 길 끝의 주황 술래(맨 아래 길 위에 페이지의 빨간 링글이 선다). 시상대가 있으면 하늘 · 풀밭만 */
-      .stage[data-theme="redlight"] {
-        padding-bottom: 80px;
-        background:
-          radial-gradient(circle, #ff8e3c 0 15px, #2b2350 16px 18px, transparent 19px) 50% calc(100% - 150px) / 40px 40px no-repeat,
-          linear-gradient(#e7c08a, #e7c08a) 50% calc(100% - 118px) / 44px 12px no-repeat,
-          linear-gradient(#ebcb92, #ebcb92) 50% calc(100% - 92px) / 76px 26px no-repeat,
-          linear-gradient(#e7c08a, #e7c08a) 50% calc(100% - 58px) / 112px 34px no-repeat,
-          linear-gradient(#ebcb92, #ebcb92) 50% 100% / 150px 58px no-repeat,
-          linear-gradient(#8fd3f4 0 45%, #8bcf6a 45%);
-      }
-      .stage[data-theme="redlight"].has-podium { padding-bottom: 28px; background: linear-gradient(#8fd3f4 0 45%, #8bcf6a 45%); }
-      .stage[data-theme="redlight"]::before, .stage[data-theme="redlight"]::after { display: none; }
-      /* 링글 빙글탑: 하늘 + 가운데 원기둥과 위로 갈수록 작아지는 초록 층 세 개(맨 아래 층 위에 페이지의 빨간 링글이 선다). 시상대가 있으면 하늘만 */
-      .stage[data-theme="tower"] {
-        padding-bottom: 80px;
-        background:
-          radial-gradient(ellipse closest-side, #7bc96f 0 96%, transparent 100%) 50% calc(100% - 140px) / 96px 22px no-repeat,
-          linear-gradient(#3f7f45, #3f7f45) 50% calc(100% - 132px) / 92px 10px no-repeat,
-          radial-gradient(ellipse closest-side, #64b85a 0 96%, transparent 100%) 50% calc(100% - 74px) / 132px 28px no-repeat,
-          linear-gradient(#3f7f45, #3f7f45) 50% calc(100% - 64px) / 128px 12px no-repeat,
-          radial-gradient(ellipse closest-side, #7bc96f 0 96%, transparent 100%) 50% calc(100% - 8px) / 170px 34px no-repeat,
-          linear-gradient(#3f7f45, #3f7f45) 50% 100% / 166px 12px no-repeat,
-          linear-gradient(#f4eee2, #f4eee2) 50% 100% / 34px 100% no-repeat,
-          linear-gradient(#8fd3f4, #c9e9fb);
-      }
-      .stage[data-theme="tower"].has-podium { padding-bottom: 28px; background: linear-gradient(#8fd3f4, #c9e9fb); }
-      .stage[data-theme="tower"]::before, .stage[data-theme="tower"]::after { display: none; }
-      /* 링글 길막기: 물 위 징검다리 돌 격자 + 나무 벽 두 개(빨간 링글이 돌 위에 선다). 시상대가 있으면 돌 격자만 */
-      .stage[data-theme="blockade"] {
-        background:
-          linear-gradient(#e5484d, #e5484d) 30% 38% / 64px 8px no-repeat,
-          linear-gradient(#3b8bd8, #3b8bd8) 72% 58% / 8px 64px no-repeat,
-          radial-gradient(circle, #efe4cb 0 12px, #a8977a 12px 14px, transparent 15px) 0 0 / 36px 36px,
-          #4fb2d6;
-      }
-      .stage[data-theme="blockade"].has-podium { background: radial-gradient(circle, #efe4cb 0 12px, #a8977a 12px 14px, transparent 15px) 0 0 / 36px 36px, #4fb2d6; }
-      .stage[data-theme="blockade"]::before, .stage[data-theme="blockade"]::after { display: none; }
-      /* 링글 빙글판: 보라 판의 동그란 홈 + 빨간 링글 네 개가 한 줄(파란 링글 둘). 시상대가 있으면 홈만 */
-      .stage[data-theme="spinboard"] {
-        background:
-          radial-gradient(circle, #e5484d 0 11px, transparent 12px) 30% 46% / 36px 36px no-repeat,
-          radial-gradient(circle, #e5484d 0 11px, transparent 12px) 42% 46% / 36px 36px no-repeat,
-          radial-gradient(circle, #e5484d 0 11px, transparent 12px) 54% 46% / 36px 36px no-repeat,
-          radial-gradient(circle, #e5484d 0 11px, transparent 12px) 66% 46% / 36px 36px no-repeat,
-          radial-gradient(circle, #3b8bd8 0 11px, transparent 12px) 40% 70% / 36px 36px no-repeat,
-          radial-gradient(circle, #3b8bd8 0 11px, transparent 12px) 62% 24% / 36px 36px no-repeat,
-          radial-gradient(circle, #463a92 0 12px, transparent 13px) 0 0 / 36px 36px,
-          #5b4ba8;
-      }
-      .stage[data-theme="spinboard"].has-podium { background: radial-gradient(circle, #463a92 0 12px, transparent 13px) 0 0 / 36px 36px, #5b4ba8; }
-      .stage[data-theme="spinboard"]::before, .stage[data-theme="spinboard"]::after { display: none; }
-      /* 링글 물수제비: 하늘 + 아래쪽 물(물결 · 세모 · 물보라 고리), 링글이 수면을 낮게 스치듯 튄다 */
-      .stage[data-theme="skip"] { background: linear-gradient(#bfe8fa, #e3f5fd); }
-      .stage[data-theme="skip"]::before, .stage[data-theme="skip"]::after { display: none; }
-      .stage[data-theme="skip"] .scene-skip { display: block; }
+      /* 링글 물수제비: 수면을 낮게 스치듯 튄다 */
       .stage[data-theme="skip"] .ringle { animation: skip 1s infinite; }
       @keyframes skip {
         0% { transform: translate(-24px, 0) scale(1.1, 0.9); animation-timing-function: ease-out; }
         50% { transform: translate(0, -30px); animation-timing-function: ease-in; }
         100% { transform: translate(24px, 0) scale(1.1, 0.9); }
       }
-      /* 링글 탑 쌓기: 하늘 + 받침 땅, 양옆에 링글을 쌓은 탑 · 5층마다 높이 표시 · 허공 별, 링글이 위에서 똑 떨어져 얹힌다 */
-      .stage[data-theme="stack"] { background: linear-gradient(#5fb8ff, #d6f1ff); }
-      .stage[data-theme="stack"]::before, .stage[data-theme="stack"]::after { display: none; }
-      .stage[data-theme="stack"] .scene-stack { display: block; }
+      /* 링글 탑 쌓기: 위에서 똑 떨어져 얹힌다 */
       .stage[data-theme="stack"] .ringle { animation: drop 1.4s infinite; }
       @keyframes drop {
         0%, 20% { transform: translateY(-60px); animation-timing-function: ease-in; }
@@ -299,13 +57,15 @@
       }
       @media (prefers-reduced-motion: reduce) { .sign, .ringle, .stage[data-theme="jump"] .ringle, .stage[data-theme="skip"] .ringle, .stage[data-theme="stack"] .ringle { animation: none; } }
       /* 여럿이 한 판(p=): 게임의 시상대 그대로 - 1등 가운데 · 2등 왼쪽 · 3등 오른쪽 · 4등 바닥, 단 위에 팀 링글(플레이어 번호 색 고정) */
-      .stage.has-podium .ringle, .stage.has-podium .perch { display: none !important; }
-      .podium { display: flex; justify-content: center; align-items: flex-end; gap: 10px; margin: 20px auto 0; max-width: 520px; }
+      .stage.has-podium .ringle { display: none; }
+      /* 배경의 볼거리와 순위가 겹치지 않게 크림색 판 위에 세운다 */
+      .podium { display: flex; justify-content: center; align-items: flex-end; gap: 10px; margin: 16px auto 0; max-width: 540px; padding: 14px 14px 0; background: #fdf5e2; border: 3px solid var(--wood); border-radius: 20px; overflow: hidden; }
+      .podium[hidden] { display: none; }
       .podium .col { flex: 1 1 0; max-width: 130px; display: flex; flex-direction: column; align-items: center; }
       .podium .crowd { display: flex; flex-wrap: wrap; justify-content: center; margin-bottom: 4px; }
-      .podium .crowd svg { width: 36px; height: 36px; margin: 0 -2px; }
-      .podium .val { font-weight: 800; color: var(--navy); font-size: clamp(14px, 4vw, 18px); margin-bottom: 4px; word-break: break-all; }
-      .podium .block { width: 100%; border-radius: 12px 12px 0 0; color: #fff; font-weight: 800; font-size: 28px; display: flex; justify-content: center; padding-top: 6px; text-shadow: 0 2px 0 rgba(0,0,0,0.2); }
+      .podium .crowd img { width: 40px; height: 40px; margin: 0 -2px; }
+      .podium .val { font-weight: 800; color: var(--wood); font-size: clamp(14px, 4vw, 18px); line-height: 1.2; margin-bottom: 4px; overflow-wrap: anywhere; }
+      .podium .block { width: 100%; border-radius: 14px 14px 0 0; border: 3px solid var(--wood); border-bottom: 0; box-shadow: inset 0 -10px 0 rgba(107, 69, 64, 0.16); color: #fffaf0; font-weight: 800; font-size: 24px; line-height: 1; display: flex; justify-content: center; padding-top: 5px; text-shadow: 2px 0 var(--wood), -2px 0 var(--wood), 0 2px var(--wood), 0 -2px var(--wood), 1.5px 1.5px var(--wood), -1.5px 1.5px var(--wood), 1.5px -1.5px var(--wood), -1.5px -1.5px var(--wood); }
       h1 { font-size: clamp(22px, 5.5vw, 30px); line-height: 1.3; margin: 0 0 8px; text-align: center; }
       .lead { text-align: center; color: var(--muted); margin: 0 0 20px; }
       .store { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 20px; }
@@ -313,7 +73,8 @@
       .store-note { margin: 0; font-size: 15px; color: var(--muted); }
       .more { text-align: center; margin: 0 0 32px; }
       .more a { color: #2359ad; }
-      .invalid { color: var(--muted); font-size: 18px; padding: 24px 0; }
+      .invalid { display: inline-block; margin: 28px 0 0; padding: 18px 22px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); color: var(--muted); font-size: 18px; }
+      .invalid[hidden] { display: none; }
       footer { border-top: 1px solid var(--line); padding: 20px 0 36px; font-size: 14px; color: var(--muted); text-align: center; }
     </style>
   </head>
@@ -327,60 +88,8 @@
       </div>
 
       <section class="stage" data-stage data-theme="flight" aria-live="polite">
-        <svg class="scene scene-jump" viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <defs><path id="cloud" d="M40 96 Q8 96 10 72 Q12 50 40 52 Q46 20 82 22 Q110 6 132 34 Q170 28 176 60 Q198 66 190 88 Q186 98 168 96 Z" /></defs>
-          <g stroke="#2b3a6b" stroke-opacity="0.45" stroke-width="7" stroke-linejoin="round">
-            <use href="#cloud" fill="#ffffff" transform="translate(-30 70) scale(0.85)" />
-            <use href="#cloud" fill="#ffffff" transform="translate(500 40) scale(0.8)" />
-            <use href="#cloud" fill="#ffe38a" transform="translate(-10 270) scale(0.75)" />
-            <use href="#cloud" fill="#ffc2d4" transform="translate(500 250) scale(0.8)" />
-            <use href="#cloud" fill="#ffffff" transform="translate(240 -50) scale(0.7)" />
-          </g>
-          <g font-family="system-ui, sans-serif" font-weight="800" font-size="38" fill="#4a3d63" text-anchor="middle">
-            <text x="65" y="337">2</text>
-            <text x="581" y="320">1</text>
-          </g>
-          <polygon points="560,190 567,205 583,207 571,218 574,234 560,226 546,234 549,218 537,207 553,205" fill="#ffd34a" stroke="#c8902a" stroke-width="3" stroke-linejoin="round" />
-          <polygon points="90,190 95,201 107,202 98,210 100,222 90,216 80,222 82,210 73,202 85,201" fill="#5bd98a" stroke="#2f8f57" stroke-width="3" stroke-linejoin="round" />
-        </svg>
-        <svg class="scene scene-skip" viewBox="0 0 640 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-          <rect x="0" y="330" width="640" height="90" fill="#3a9bd9" />
-          <rect x="0" y="330" width="640" height="6" fill="#8fd3f5" />
-          <g fill="#ffffff" opacity="0.4">
-            <rect x="40" y="356" width="70" height="8" rx="4" /><rect x="250" y="384" width="60" height="8" rx="4" /><rect x="470" y="360" width="80" height="8" rx="4" />
-          </g>
-          <ellipse cx="200" cy="336" rx="34" ry="9" fill="none" stroke="#ffffff" stroke-opacity="0.8" stroke-width="4" />
-          <ellipse cx="200" cy="336" rx="58" ry="15" fill="none" stroke="#ffffff" stroke-opacity="0.4" stroke-width="3" />
-          <polygon points="540,300 568,346 512,346" fill="#e5484d" stroke="#b5303a" stroke-width="4" stroke-linejoin="round" />
-          <polygon points="80,170 85,181 97,182 88,190 90,202 80,196 70,202 72,190 63,182 75,181" fill="#5aa9ff" stroke="#2d6fc0" stroke-width="3" stroke-linejoin="round" />
-          <rect x="586" y="250" width="8" height="84" fill="#7a5236" />
-        </svg>
-        <svg class="scene scene-stack" viewBox="0 0 640 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-          <g stroke="#ffffff" stroke-opacity="0.35" stroke-width="3"><line x1="0" y1="232" x2="640" y2="232" /><line x1="0" y1="72" x2="640" y2="72" /></g>
-          <g font-family="system-ui, sans-serif" font-weight="800" font-size="20" fill="#ffffff" text-anchor="middle">
-            <rect x="8" y="218" width="40" height="28" rx="10" fill="#1f1a38" fill-opacity="0.55" /><text x="28" y="239">5</text>
-            <rect x="8" y="58" width="40" height="28" rx="10" fill="#1f1a38" fill-opacity="0.55" /><text x="28" y="79">10</text>
-          </g>
-          <rect x="0" y="392" width="640" height="28" fill="#8a6a50" />
-          <rect x="0" y="384" width="640" height="12" rx="6" fill="#7cc36a" />
-          <g stroke-width="4">
-            <circle cx="92" cy="358" r="26" fill="#3b8bd8" stroke="#2a6bb0" /><circle cx="94" cy="310" r="26" fill="#4cb36a" stroke="#2f8f57" />
-            <circle cx="98" cy="262" r="26" fill="#3b8bd8" stroke="#2a6bb0" /><circle cx="104" cy="214" r="26" fill="#4cb36a" stroke="#2f8f57" />
-            <circle cx="548" cy="358" r="26" fill="#f0b23c" stroke="#c48a1e" /><circle cx="546" cy="310" r="26" fill="#f0b23c" stroke="#c48a1e" />
-            <circle cx="548" cy="262" r="26" fill="#f0b23c" stroke="#c48a1e" /><circle cx="552" cy="214" r="26" fill="#f0b23c" stroke="#c48a1e" /><circle cx="550" cy="166" r="26" fill="#f0b23c" stroke="#c48a1e" />
-          </g>
-          <polygon points="470,100 477,115 493,117 481,128 484,144 470,136 456,144 459,128 447,117 463,115" fill="#ffd34a" stroke="#c8902a" stroke-width="3" stroke-linejoin="round" />
-          <polygon points="180,140 185,151 197,152 188,160 190,172 180,166 170,172 172,160 163,152 175,151" fill="#5bd98a" stroke="#2f8f57" stroke-width="3" stroke-linejoin="round" />
-        </svg>
         <div class="sign" data-sign>
-          <svg viewBox="0 0 420 230" aria-hidden="true">
-            <path d="M80 0 L80 54 M340 0 L340 54" stroke="#6b5a4a" stroke-width="6" stroke-linecap="round" />
-            <circle cx="80" cy="58" r="10" fill="none" stroke="#6b5a4a" stroke-width="6" />
-            <circle cx="340" cy="58" r="10" fill="none" stroke="#6b5a4a" stroke-width="6" />
-            <rect x="12" y="66" width="396" height="160" rx="30" fill="#2b2350" />
-            <rect x="12" y="60" width="396" height="160" rx="30" fill="#fff6e0" stroke="#2b2350" stroke-width="8" />
-            <rect x="36" y="78" width="348" height="18" rx="9" fill="#ffffff" opacity="0.8" />
-          </svg>
+          <img src="assets/score/sign.webp" alt="" width="840" height="460" />
           <div class="text">
             <div class="game" data-game>MiniRingle</div>
             <div class="score" data-score>0</div>
@@ -391,15 +100,7 @@
           <span lang="en">This link doesn't contain a valid score.</span>
         </p>
         <div class="podium" data-podium hidden></div>
-        <svg class="ringle" viewBox="0 0 100 100" aria-hidden="true">
-          <circle cx="50" cy="54" r="42" fill="#c93a40" />
-          <circle cx="50" cy="50" r="42" fill="#e5484d" stroke="#b5303a" stroke-width="5" />
-          <circle cx="37" cy="44" r="6" fill="#3a1414" /><circle cx="63" cy="44" r="6" fill="#3a1414" />
-          <path d="M35 62 Q50 75 65 62" fill="none" stroke="#3a1414" stroke-width="5" stroke-linecap="round" />
-        </svg>
-        <svg class="perch" viewBox="0 0 200 110" aria-hidden="true">
-          <path d="M40 96 Q8 96 10 72 Q12 50 40 52 Q46 20 82 22 Q110 6 132 34 Q170 28 176 60 Q198 66 190 88 Q186 98 168 96 Z" fill="#ffffff" stroke="#2b3a6b" stroke-opacity="0.45" stroke-width="7" stroke-linejoin="round" />
-        </svg>
+        <img class="ringle" src="assets/score/ringle1.webp" alt="" width="160" height="160" />
       </section>
 
       <h1><span lang="ko">이 점수, 이길 수 있나요?</span><span lang="en">Can you beat this score?</span></h1>
@@ -424,7 +125,7 @@
     <script>
       // 게임이 복사한 자랑 링크(?g=게임 Id&s=점수&lang=언어 코드(site-i18n.js의 12개 - ko · en · ja · zh-TW · es · pt · id · vi · tr · de · fr · it), 여럿이면 &p=시상대 · 높이 게임은 &u=h · 승패 게임은 &u=w)를 보여 준다. 서버가 없어 점수는 링크에 적힌 그대로다(자랑용).
       // 값은 글자로만 넣는다(textContent) - 링크를 고쳐도 페이지에 코드가 끼어들지 못한다. 개인정보는 링크에 없다.
-      // 무대(theme)는 게임마다: flight = 위아래 벽 사이 통로(기본), jump = 하늘 · 구름 발판, skip = 하늘 · 아래쪽 물, reflex = 초록 신호, stack = 하늘 · 받침 땅 · 링글 탑, memory = 링글 넷(하나만 색이 찬다), match = 도형 넷, climb = 좌우 벽 사이 통로, descend = 바위 사이 통로와 천장, shoot = 위가 짙은 하늘, orbit = 가운데 별과 궤도 두 줄, rope = 하늘 · 아래쪽 땅과 둥글게 도는 줄, swing = 끊긴 천장 · 비스듬한 줄 · 아래쪽 바닥, disc = 하늘에 떠 있는 원반 셋(가장자리 띠), stairs = 풀밭 블록 피라미드, ski = 눈 비탈 · 깃발 기둥 · 주황 울타리(1 · 2 · 3개), runner = 하늘 · 흙 땅과 풀 줄 · 구덩이 · 빨간 세모 둘 · 노란 코인 줄.
+      // 무대(theme)는 게임마다 손그림 한 장 assets/score/<theme>.webp - 손그림 도구의 draw/score.js가 만든다. 새 게임은 여기 한 줄과 그림 한 장을 더한다.
       (function () {
         var games = {
           ringle_flight: { ko: "링글 플라이트", en: "Ringle Flight", theme: "flight" },
@@ -471,7 +172,9 @@
         var game = games[params.get("g")] || null;
         var raw = (params.get("s") || "").trim();
         var valid = /^\d{1,12}$/.test(raw);
-        document.querySelector("[data-stage]").setAttribute("data-theme", game ? game.theme : "flight");
+        var theme = game ? game.theme : "flight", stage = document.querySelector("[data-stage]");
+        stage.setAttribute("data-theme", theme);
+        stage.style.backgroundImage = 'url("assets/score/' + theme + '.webp")';
         var height = params.get("u") === "h";//높이로 겨루는 게임(링글 탑 쌓기 팀전)
         var win = params.get("u") === "w";//점수 없는 승패 게임(링글 길막기) - 이긴 사람만 실려 오고 숫자 대신 "승리!"
         // 시상대(p=점수-번호.번호_점수-번호): 팀 최대 4, 번호는 1~4만. 형식이 어긋난 팀은 뺀다.
@@ -480,7 +183,6 @@
           var m = /^(\d{1,12})-([1-4](?:\.[1-4]){0,3})?$/.exec(part);
           if (m) teams.push({ score: Number(m[1]), players: m[2] ? m[2].split(".").map(Number) : [] });
         });
-        var colors = { 1: ["#e5484d", "#b5303a"], 2: ["#3b8bd8", "#2a6bb0"], 3: ["#4cb36a", "#2f8f57"], 4: ["#f0b23c", "#c48a1e"] };
         function unit(value, lang) {
           if (win) return lang === "ko" ? "승리!" : lang === "en" ? "Win!" : i18n.unit(lang, "win");
           var text = value.toLocaleString(lang === "ko" ? "ko-KR" : lang === "en" ? "en-US" : lang);
@@ -490,20 +192,15 @@
           return i18n.unit(lang, value === 1 ? "floor1" : "floor").replace("{0}", text);
         }
         function ringle(player) {
-          var ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg"), c = colors[player];
-          svg.setAttribute("viewBox", "0 0 100 100");
-          var body = document.createElementNS(ns, "circle");
-          body.setAttribute("cx", "50"); body.setAttribute("cy", "50"); body.setAttribute("r", "40");
-          body.setAttribute("fill", c[0]); body.setAttribute("stroke", c[1]); body.setAttribute("stroke-width", "6");
-          svg.appendChild(body);
-          [37, 63].forEach(function (x) { var eye = document.createElementNS(ns, "circle"); eye.setAttribute("cx", String(x)); eye.setAttribute("cy", "45"); eye.setAttribute("r", "6"); eye.setAttribute("fill", "#3a1414"); svg.appendChild(eye); });
-          return svg;
+          var img = document.createElement("img");
+          img.src = "assets/score/ringle" + player + ".webp"; img.alt = ""; img.width = img.height = 160;
+          return img;
         }
         function drawPodium(lang) {
           var box = document.querySelector("[data-podium]");
           box.textContent = "";
           box.hidden = teams.length === 0;
-          document.querySelector("[data-stage]").classList.toggle("has-podium", teams.length > 0);
+          stage.classList.toggle("has-podium", teams.length > 0);
           if (teams.length === 0) return;
           var ranked = teams.map(function (t) {
             var rank = 1;
@@ -511,7 +208,7 @@
             return { team: t, rank: rank };
           }).sort(function (a, b) { return a.rank - b.rank; });
           var order = ranked.length >= 2 ? [ranked[1], ranked[0]].concat(ranked.slice(2)) : ranked;//2등 · 1등 · 3등 · 4등
-          var tall = { 1: 120, 2: 88, 3: 64 }, fill = { 1: "#f2c94c", 2: "#b8c2cc", 3: "#d39b62" };
+          var tall = { 1: 120, 2: 88, 3: 64 }, fill = { 1: "#f4c95c", 2: "#c9d0d8", 3: "#dca274" };
           order.forEach(function (r) {
             var col = document.createElement("div"); col.className = "col";
             var crowd = document.createElement("div"); crowd.className = "crowd";
@@ -519,13 +216,20 @@
             var val = document.createElement("div"); val.className = "val"; val.textContent = unit(r.team.score, lang);
             var block = document.createElement("div"); block.className = "block";
             block.style.height = (tall[r.rank] || 36) + "px";
-            block.style.background = fill[r.rank] || "#9aa3ad";
+            block.style.background = fill[r.rank] || "#b7aca4";
             block.textContent = String(r.rank);
             col.appendChild(crowd); col.appendChild(val); col.appendChild(block);
             box.appendChild(col);
           });
         }
 
+        // 긴 이름 · 긴 점수는 판 안 한 줄에 들어가게 글자를 줄인다.
+        function fit(el) {
+          el.style.fontSize = "";
+          var room = el.parentNode.clientWidth, need = el.scrollWidth;
+          if (need > room && room > 0) el.style.fontSize = Math.floor(parseFloat(getComputedStyle(el).fontSize) * room / need * 0.98) + "px";
+        }
+        function fitSign() { fit(document.querySelector("[data-game]")); fit(document.querySelector("[data-score]")); }
         function render(lang) {
           var name = !game ? "MiniRingle" : lang === "ko" ? game.ko : i18n.t(lang, game.en);
           document.querySelector("[data-game]").textContent = name;
@@ -533,9 +237,11 @@
           document.querySelector("[data-score]").textContent = score;
           document.querySelector("[data-sign]").hidden = !valid;
           document.querySelector("[data-invalid]").hidden = valid;
+          fitSign();
           document.title = valid ? name + " " + score + " - MiniRingle" : "MiniRingle Score";
           drawPodium(lang);
         }
+        window.addEventListener("resize", fitSign);
         i18n.bind(render);
         var lang = i18n.initial(params.get("lang"));
         i18n.apply(lang);
