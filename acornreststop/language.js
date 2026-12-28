@@ -20,7 +20,7 @@ const fromBrowser = (() => {
   return 'en';
 })();
 const language = supported(requested) ? requested : supported(saved) ? saved : fromBrowser;
-const title = language === 'ko' ? '도토리 휴게소' : 'Acorn Rest Stop';
+const title = { ko: '도토리 휴게소', en: 'Acorn Rest Stop', ja: 'どんぐりサービスエリア', zh: '橡實休息站' }[language];
 document.documentElement.lang = language === 'zh' ? 'zh-Hant' : language;
 document.title = `${title} | NovaSolidGames`;
 

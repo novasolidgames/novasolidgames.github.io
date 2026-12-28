@@ -54,6 +54,8 @@ html:lang(zh-Hant) [data-lang]:not([data-lang~="zh"]) { display: none !important
 /* 첫 그림: 휴게소 앞마당. 아래의 고속도로에는 차가 달린다 */
 .hero { position: relative; height: 504px; background: #5aae5c url("assets/hero-en.png") -100px 0 / 1920px 504px no-repeat; }
 html:lang(ko) .hero { background-image: url("assets/hero-ko.png"); }
+html:lang(ja) .hero { background-image: url("assets/hero-ja.png"); }
+html:lang(zh-Hant) .hero { background-image: url("assets/hero-zh.png"); }
 .welcome { position: absolute; right: max(24px, 50% - 640px); top: 0; width: 410px; }
 .logo { width: 392px; height: 148px; margin: -8px auto 14px; }
 .note { padding: 20px 22px 22px; }
