@@ -20,8 +20,8 @@
         <li><p>Google Play 게임즈에 로그인한 경우(회사 서버): 플레이어 ID, 표시 이름, 프로필 사진 주소, 연결 기록. 앱을 다시 설치해도 구매한 보석을 되찾게 하는 데 씁니다. 업적과 클라우드 저장은 Google에 저장됩니다.</p></li>
         <li><p>접속 기록(회사 서버): IP 주소, 요청 시각, 오류 기록. 서버 운영과 부정 이용 방지에 씁니다.</p></li>
         <li><p>문의: 메일 주소와 문의 내용. 답변하는 데 씁니다.</p></li>
-        <li><p>광고: 광고 사업자가 광고 ID, 기기 정보, IP 주소와 대략적인 위치, 광고 기록, 구매 내역, 앱 사용 시간을 기기에서 바로 받아 광고(맞춤형 광고 포함)를 보여 주고 측정하는 데 씁니다.</p></li>
-        <li><p>결제: Google Play가 처리합니다. 게임에 든 Unity의 결제 프로그램은 구매 정보와 기기 정보를 Unity로 보냅니다.</p></li>
+        <li><p>광고: 광고 사업자가 광고 ID, 기기 정보, IP 주소와 대략적인 위치, 광고 기록, 구매 내역, 앱 사용 시간, 오류와 성능 기록을 기기에서 바로 받아 광고(맞춤형 광고 포함)를 보여 주고 측정하는 데 씁니다.</p></li>
+        <li><p>결제: Google Play가 처리합니다. 게임에 든 Unity의 결제 프로그램은 구매 정보, 기기 정보, 오류와 성능 기록을 Unity로 보냅니다.</p></li>
         <li><p>기기에서만 쓰는 정보: 게임 진행, 설정, 약관 동의 기록, 국가 정보(나라별 안내와 광고 제공 여부 판단), Google Play가 알려 주는 연령 정보(Google Play 게임즈 로그인 창을 띄울지 판단). 회사로 보내지 않으며, 연령 정보는 광고에 쓰지 않습니다.</p></li>
       </ol>
       <p>1, 2, 4번은 계약의 이행, 구매 기록의 보관은 법령상 의무, 3번은 서버를 지키기 위한 정당한 이익에 따라 동의 없이 처리합니다.</p>
@@ -41,8 +41,8 @@
         </thead>
         <tbody>
           <tr><td><p>Google LLC, Firebase (미국, 대한민국)</p></td><td><p>회사 서버 운영(위탁)</p></td><td><p>1조의 회사 서버 정보</p></td></tr>
-          <tr><td><p>Google LLC (미국)</p></td><td><p>결제, Google Play 게임즈, 연령 정보와 업데이트 확인, 광고(AdMob)</p></td><td><p>구매 정보, 변환한 사용자 ID, 플레이어 ID, 업적과 게임 진행의 사본, 연령 정보, 앱 버전, 광고 ID, 기기 정보, IP 주소, 광고 기록</p></td></tr>
-          <tr><td><p>Unity Technologies, ironSource (미국, 이스라엘)</p></td><td><p>광고(LevelPlay, Unity Ads), 결제 기능과 구매 통계(Unity IAP)</p></td><td><p>광고 ID, 기기 정보, IP 주소, 광고 기록, 구매 정보, 앱 버전과 설치 시각, 앱 사용 시간, 임의 식별자</p></td></tr>
+          <tr><td><p>Google LLC (미국)</p></td><td><p>결제, Google Play 게임즈, 연령 정보와 업데이트 확인, 광고(AdMob)</p></td><td><p>구매 정보, 변환한 사용자 ID, 플레이어 ID, 업적과 게임 진행의 사본, 연령 정보, 앱 버전, 광고 ID, 기기 정보, IP 주소, 광고 기록, 앱 사용 기록, 오류와 성능 기록</p></td></tr>
+          <tr><td><p>Unity Technologies, ironSource (미국, 이스라엘)</p></td><td><p>광고(LevelPlay, Unity Ads), 결제 기능과 구매 통계(Unity IAP)</p></td><td><p>광고 ID, 기기 정보, IP 주소, 광고 기록, 구매 정보, 앱 버전과 설치 시각, 앱 사용 시간, 오류와 성능 기록, 임의 식별자</p></td></tr>
         </tbody>
       </table>
       <p>Firebase의 보관 기간은 2조와 같고, 그 밖의 보관 기간과 연락처는 각 사업자의 방침에 있습니다: Google(policies.google.com/privacy), Unity(unity.com/legal/game-player-and-app-user-privacy-policy, DPO@unity3d.com).</p>
