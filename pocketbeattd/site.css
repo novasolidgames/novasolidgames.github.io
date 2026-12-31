@@ -51,6 +51,9 @@ html[lang="ja"] body, html[lang="zh-Hant"] body { line-break: strict; overflow-w
 .grid article { padding: 1.25rem; border: 1px solid #3f2866; border-radius: .65rem; background: #1b1130; }
 .grid h3 { margin: 0 0 .35rem; color: #ffc46b; }
 .grid p { color: #ddd0f0; margin: 0; }
+.lead { color: #ddd0f0; margin: 0 0 1.25rem; font-size: 1.1rem; }
+.lead.share { margin: 1.25rem 0 0; }
+.maker img { display: block; width: 100%; max-width: 360px; height: auto; margin: 0 auto 1rem; border-radius: .4rem; } /* 도트 하나가 3px인 1080 화면의 3분의 1 */
 .footer { flex-wrap: wrap; border-top: 1px solid #3f2866; padding-block: 1.35rem; color: #cfc0e6; }
 .policies { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; }
 .note { color: #ddd0f0; margin: 0; max-width: 48rem; }
